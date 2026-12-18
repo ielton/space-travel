@@ -6,39 +6,50 @@ try to land on them. To run it he found a little-used DEC PDP-7 with a
 Graphic-II vector display. That machine is where he went on to write Unix.
 
 This is his original program, translated to C instruction by instruction, so
-that it runs on any computer today: in a terminal (Linux, macOS, BSD, any
-Unix, on x86, ARM or anything else with a C compiler) or in a web browser.
+that it runs on any computer today (Linux, macOS, BSD, any Unix, on x86,
+ARM or anything else with a C compiler) or in a web browser. It opens its
+own window that shows the Graphic-II screen as it looked: thin gray lines on
+black. Over ssh, or with no graphic display, it can draw in the terminal.
 
 **Play it in your browser:** https://techkernel.net/space-travel/
 
 ## Build and play
 
-You need a C compiler and `make`:
+You need a C compiler and GNU `make` (`gmake` on the BSDs). On macOS the
+window uses Cocoa (`xcode-select --install` gives the compiler); on Linux
+and the BSDs it uses X11, so install its headers first (Debian and Ubuntu:
+`libx11-dev`; Fedora: `libX11-devel`; Arch: `libx11`). Without them `make`
+builds the terminal version only.
 
     make
-    ./space-travel
+    ./space-travel        # the game in its own window
+    ./space-travel -t     # the game in the terminal
 
 | Key                 | Pushbutton | What it does                  |
 |---------------------|------------|-------------------------------|
 | up / down, `w` `s`  | 3 / 2      | thrust (up / down the screen) |
 | left / right, `a` `d` | 5 / 4    | turn                          |
 | `+` / `-`           | 7 / 6      | zoom in / out                 |
-| `n`                 | 1          | new game                      |
+| `n` or Enter        |            | new game (the program loaded again) |
 | `0` to `7`          | 0 to 7     | the pushbuttons themselves    |
-| `f`                 |            | speed 1x, 2x, 4x, 8x (web: space) |
+| space               |            | speed 1x, 2x, 4x, 8x (terminal: `f`) |
+| `f`                 |            | full screen (window and browser) |
 | `q`                 | 0          | quit                          |
+
+Pushbutton 1 only clears a crash landing, as in 1969; to play again from the
+start the operator loaded the program again, which is what `n` does.
 
 You start landed on Earth, which is above you: hold down to take off. The
 name at the bottom is the body whose gravity pulls you hardest, the number
 is the zoom, `L` means landed and `CL` a crash landing.
 
-The terminal draws the screen with Braille characters (2 x 4 dots each), so
-it needs a terminal and font with Unicode Braille, which almost all have. It
-paints its own black background. A bigger window, or a smaller font, gives a
-sharper picture.
+With `-t` the screen is drawn with Braille characters (2 x 4 dots each),
+so it needs a terminal and font with Unicode Braille, which almost all have.
+It is coarse next to the window: a bigger terminal, or a smaller font, gives
+a sharper picture.
 
-In the browser: arrows, `+` `-`, `n`, space for the speed, and `f` (or a
-double click) for full screen.
+In the browser a double click also switches full screen, and the buttons
+under the screen work on phones.
 
 The game runs at the PDP-7's own speed, about five pictures a second, worked
 out from the machine cycles it executes (1.75 microseconds each).
@@ -67,7 +78,7 @@ What is not original:
 
 - The display. The Graphic-II hardware is gone; `src/g2.c` interprets the
   same display list (points, vectors, scale, intensity, blinking) and hands
-  the lines to the terminal or the browser, gray on black. The letters are
+  the lines to the window, the terminal or the browser, gray on black. The letters are
   drawn with a stroke font of our own in the style of the display's
   character generator.
 - The system calls. The game asked the PDP-7 Unix for the pushbuttons'
@@ -93,6 +104,9 @@ draws it on a canvas. Build it with a clang that has the wasm32 target and
     src/pdp7.c, .h   the PDP-7 registers, instructions and the EAE unit
     src/tables.c     the program's data: planets, orbits, names, constants
     src/g2.c         the Graphic-II display list interpreter
+    src/main.c       starts the window, or the terminal with -t
+    src/mac.m        the window on macOS (Cocoa)
+    src/x11.c        the window on Linux and the BSDs (X11)
     src/term.c       the terminal version
     src/web.c        the WebAssembly interface
     web/             the browser version

@@ -13,6 +13,14 @@
  * Copyright (C) 2026 the space-travel authors.
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
+#ifdef __wasm__
+/* no C library in the browser build: web.c provides these */
+void *memset(void *d, int c, unsigned long n);
+void *memcpy(void *d, const void *s, unsigned long n);
+#else
+#include <string.h>
+#endif
+
 #include "st.h"
 
 #define DHALT   0400000u         /* display halt; a negative number: "true" */
@@ -99,12 +107,55 @@ static void dsplanet(void);
 static void dispname(void);
 static void dspsca(void);
 
+/* ---- loading the program again ----
+ * To play again from the start, the operator loaded the program again:
+ * pushbutton 1 only clears a crash. st_restart() does the same, putting
+ * every variable back to its value in the program file. */
+
+static word px0[3 * NPLAN], py0[3 * NPLAN], pww0[3 * NPLAN];
+static word stheta0[3], ctheta0[3], scale0, displist0[DISPLIST_SIZE];
+static int loaded;
+
+static void remember_load(void)
+{
+    memcpy(px0, px, sizeof px0); memcpy(py0, py, sizeof py0); memcpy(pww0, pww, sizeof pww0);
+    memcpy(stheta0, stheta, sizeof stheta0); memcpy(ctheta0, ctheta, sizeof ctheta0);
+    scale0 = scale;
+    memcpy(displist0, displist, sizeof displist0);
+    loaded = 1;
+}
+
+#define ZERO(v) memset(&(v), 0, sizeof (v))
+
+void st_restart(void)
+{
+    memcpy(px, px0, sizeof px0); memcpy(py, py0, sizeof py0); memcpy(pww, pww0, sizeof pww0);
+    memcpy(stheta, stheta0, sizeof stheta0); memcpy(ctheta, ctheta0, sizeof ctheta0);
+    scale = scale0;
+    memcpy(displist, displist0, sizeof displist0);
+    ZERO(pw);
+    ZERO(pbs); ZERO(pbsint); ZERO(quit);
+    ZERO(horizv); ZERO(dspflg); ZERO(par); ZERO(absi); ZERO(absx); ZERO(absy); ZERO(v); ZERO(vv);
+    ZERO(spx); ZERO(spy); ZERO(wx); ZERO(wy); ZERO(twx); ZERO(twy);
+    ZERO(setx); ZERO(sety); ZERO(narcs); ZERO(nt); ZERO(inflg); ZERO(grvflg);
+    ZERO(dtmp1); ZERO(dtmp2); ZERO(delx); ZERO(dely); ZERO(tsetx); ZERO(tsety);
+    ZERO(accflg); ZERO(locpar); ZERO(crflg); ZERO(rpar); ZERO(dpar); ZERO(ax); ZERO(ay);
+    ZERO(maxa); ZERO(maxj); ZERO(fcplan); ZERO(cplan); ZERO(shipx); ZERO(shipy);
+    ZERO(x); ZERO(y); ZERO(ox); ZERO(oy); ZERO(lanflg); ZERO(goflg); ZERO(forflg); ZERO(bacflg);
+    ZERO(sphi); ZERO(cphi); ZERO(ftmp1); ZERO(ftmp2); ZERO(locflg);
+    ZERO(turnflg); ZERO(dn_count); ZERO(dn_word); ZERO(dsplen); ZERO(cl);
+    fop_reset();
+    AC = MQ = 0; L = SC = 0;
+    st_start();
+}
+
 /* ---- st1.s ---- */
 
 void st_start(void)
 {
     int i;
 
+    if (!loaded) remember_load();
     pbson = &pbs;                         /* law 13; sys sysloc; dac .pbson */
     quit = 0;
     law(-32); dac(&cplan);                /* -32; dac cplan */

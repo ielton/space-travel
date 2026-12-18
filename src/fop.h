@@ -45,4 +45,6 @@ void fsqrt(void);              /* FAC = sqrt(FAC), "sqrt" in the original */
  * division by zero or the square root of a negative number. */
 void fop_fault(const char *what);
 
+void fop_reset(void);
+
 #endif

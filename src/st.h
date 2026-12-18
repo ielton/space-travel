@@ -55,5 +55,6 @@ extern word shipx[3], shipy[3], horizv[3], rpar[3];
 
 void st_start(void);             /* "start" in st1.s */
 int  st_frame(void);             /* one pass of "loop"; 0 after the quit button */
+void st_restart(void);           /* load the program again and start: a new game */
 
 #endif

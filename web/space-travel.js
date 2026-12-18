@@ -39,7 +39,6 @@
     ArrowLeft: 5, ArrowRight: 4, ArrowDown: 2, ArrowUp: 3,
     a: 5, d: 4, s: 2, w: 3,
     "+": 7, "=": 7, z: 7, "-": 6, _: 6, x: 6,
-    n: 1, Enter: 1,
     0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7,
   };
 
@@ -190,6 +189,10 @@
     if ((e.key === "f" || e.key === "F") && !e.repeat) { e.preventDefault(); toggleFull(); return; }
     if (e.key === "Escape" && screen.classList.contains("st-max")) { leaveFull(); return; }
     if (e.key === " " && !e.repeat) { e.preventDefault(); setSpeed(speed >= 8 ? 1 : speed * 2); return; }
+    if ((e.key === "n" || e.key === "N" || e.key === "Enter") && !e.repeat) {   /* a new game */
+      if (e.target && /input|textarea|select|button/i.test(e.target.tagName)) return;
+      e.preventDefault(); restart(); return;
+    }
     const k = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
     if (k === undefined) return;
     if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
@@ -212,7 +215,7 @@
   const sp = document.getElementById("st-speed");
   if (sp) sp.addEventListener("click", () => { sp.blur(); setSpeed(speed >= 8 ? 1 : speed * 2); });
   const rs = document.getElementById("st-restart");
-  if (rs) rs.addEventListener("click", () => restart());
+  if (rs) rs.addEventListener("click", () => { rs.blur(); restart(); });
 
   /* ---- start ---- */
 

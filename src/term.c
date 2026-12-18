@@ -1,5 +1,5 @@
 /*
- * term.c - play Space Travel in a terminal.
+ * term.c - play Space Travel in a terminal (space-travel -t).
  *
  * The screen is drawn with Braille characters (each one is a block of
  * 2 x 4 dots), so it works in any modern terminal, also over SSH.
@@ -30,11 +30,7 @@
 
 #include "st.h"
 #include "g2.h"
-
-/* One PDP-7 memory cycle was 1.75 microseconds. The port counts slightly
- * fewer cycles than the original executes (about 10%), so each counted
- * cycle stands for a little more. */
-#define US_PER_CYCLE (1.75 * 1.10)
+#include "front.h"
 
 /* The playing field of the display list: x 127..895, y 250..1023. */
 #define FIELD_X0 120
@@ -67,12 +63,6 @@ static void on_signal(int sig)
     _exit(1);
 }
 
-void fop_fault(const char *what)
-{
-    restore();
-    fprintf(stderr, "space travel stopped: %s (the PDP-7 program would dump core here)\n", what);
-    exit(1);
-}
 
 static double now_ms(void)
 {
@@ -228,7 +218,7 @@ static int read_keys(double t)
         case 'd': case 'D': press(4, t); break;
         case '+': case '=': case 'z': case 'Z': press(7, t); break;
         case '-': case '_': case 'x': case 'X': press(6, t); break;
-        case 'n': case 'N': press(1, t); break;
+        case 'n': case 'N': st_restart(); break;   /* a new game: the program loaded again */
         case 'f': case 'F': speed = 1; break;
         case 'q': case 'Q': case 3: return -1;
         default:
@@ -238,7 +228,7 @@ static int read_keys(double t)
     return speed;
 }
 
-int main(void)
+int term_main(void)
 {
     struct termios raw;
     double next, t;
@@ -249,6 +239,7 @@ int main(void)
         return 1;
     }
     tcgetattr(0, &saved);
+    st_cleanup = restore;
     raw = saved;
     raw.c_lflag &= ~(tcflag_t)(ICANON | ECHO | ISIG);
     raw.c_iflag &= ~(tcflag_t)(IXON | ICRNL);

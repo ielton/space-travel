@@ -509,3 +509,11 @@ void fsqrt(void)
     dac(&ans);                            /* dac ans */
     RET();                                /* jmp q i */
 }
+
+/* the registers of the routines as loaded (for st_restart) */
+void fop_reset(void)
+{
+    aexp = ams = ans = 0;
+    hexp = hms = hls = 0;
+    tmp = ce10 = asign = rsign = 0;
+}

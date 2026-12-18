@@ -1,16 +1,38 @@
-# Space Travel (1969), translated to C.
-#   make          build the terminal version: ./space-travel
+# Space Travel (1969), translated to C. Needs GNU make (gmake on the BSDs).
+#   make          build ./space-travel: a window (macOS: Cocoa; Linux, BSD: X11),
+#                 or the terminal only when there is no X11 (space-travel -t)
 #   make test     compare with the original program run on a PDP-7 simulator
 #   make web      build web/space-travel.wasm (needs clang and wasm-ld)
+#   make WINDOW=none   terminal only;  make WINDOW=x11   X11 on macOS (XQuartz)
 
 CC      ?= cc
 CFLAGS  ?= -O2
 CFLAGS  += -std=c99 -Wall -Wextra
 GAME     = src/st.c src/fop.c src/pdp7.c src/tables.c src/g2.c
-HEADERS  = src/st.h src/fop.h src/pdp7.h src/g2.h
+HEADERS  = src/st.h src/fop.h src/pdp7.h src/g2.h src/front.h
 
-space-travel: $(GAME) src/term.c $(HEADERS)
-	$(CC) $(CFLAGS) -o $@ $(GAME) src/term.c
+UNAME := $(shell uname -s)
+ifndef WINDOW
+  ifeq ($(UNAME),Darwin)
+    WINDOW = cocoa
+  else
+    WINDOW := $(shell pkg-config --exists x11 2>/dev/null && echo x11 || \
+                (test -f /usr/include/X11/Xlib.h && echo x11) || echo none)
+  endif
+endif
+ifeq ($(WINDOW),cocoa)
+  GFX_SRC   = src/mac.m
+  GFX_LIBS ?= -fobjc-arc -framework Cocoa
+else ifeq ($(WINDOW),x11)
+  GFX_SRC     = src/x11.c
+  GFX_CFLAGS ?= $(shell pkg-config --cflags x11 2>/dev/null)
+  GFX_LIBS   ?= $(shell pkg-config --libs x11 2>/dev/null || echo -lX11)
+else
+  GFX_CFLAGS = -DNO_GFX
+endif
+
+space-travel: $(GAME) src/main.c src/term.c $(GFX_SRC) $(HEADERS)
+	$(CC) $(CFLAGS) $(GFX_CFLAGS) -o $@ $(GAME) src/main.c src/term.c $(GFX_SRC) $(GFX_LIBS)
 
 # clang with the wasm32 target and wasm-ld, or: make web WASM_CC="zig cc" WASM_TARGET=wasm32-freestanding
 WASM_CC     ?= clang
