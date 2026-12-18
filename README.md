@@ -25,7 +25,7 @@ You need a C compiler and `make`:
 | `+` / `-`           | 7 / 6      | zoom in / out                 |
 | `n`                 | 1          | new game                      |
 | `0` to `7`          | 0 to 7     | the pushbuttons themselves    |
-| `f`                 |            | speed 1x, 2x, 4x, 8x          |
+| `f`                 |            | speed 1x, 2x, 4x, 8x (web: space) |
 | `q`                 | 0          | quit                          |
 
 You start landed on Earth, which is above you: hold down to take off. The
@@ -33,8 +33,12 @@ name at the bottom is the body whose gravity pulls you hardest, the number
 is the zoom, `L` means landed and `CL` a crash landing.
 
 The terminal draws the screen with Braille characters (2 x 4 dots each), so
-it needs a terminal and font with Unicode Braille, which almost all have. A
-bigger window gives a sharper picture.
+it needs a terminal and font with Unicode Braille, which almost all have. It
+paints its own black background. A bigger window, or a smaller font, gives a
+sharper picture.
+
+In the browser: arrows, `+` `-`, `n`, space for the speed, and `f` (or a
+double click) for full screen.
 
 The game runs at the PDP-7's own speed, about five pictures a second, worked
 out from the machine cycles it executes (1.75 microseconds each).
@@ -63,8 +67,9 @@ What is not original:
 
 - The display. The Graphic-II hardware is gone; `src/g2.c` interprets the
   same display list (points, vectors, scale, intensity, blinking) and hands
-  the lines to the terminal or the browser. The letters are drawn with a dot
-  font of our own, in place of the display's character generator.
+  the lines to the terminal or the browser, gray on black. The letters are
+  drawn with a stroke font of our own in the style of the display's
+  character generator.
 - The system calls. The game asked the PDP-7 Unix for the pushbuttons'
   address and for the time; here the pushbuttons come from the keyboard.
 - Two routines of `fop.s` that the game never calls (`sin` and `sfad`) are

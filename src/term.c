@@ -99,7 +99,7 @@ static void layout(void)
     if (offx < 0) offx = 0;
     free(dots);
     dots = calloc((size_t)dotw * doth, 1);
-    fputs("\033[2J", stdout);
+    fputs("\033[48;5;16m\033[2J", stdout);   /* black, also around the picture */
 }
 
 static void dot(int x, int y, int intensity)
@@ -149,7 +149,8 @@ static void text_at(int at, int n, char *out)
 static void draw(int speed, int blink_on)
 {
     static const int bit[4][2] = { { 0x01, 0x08 }, { 0x02, 0x10 }, { 0x04, 0x20 }, { 0x40, 0x80 } };
-    static const char *shade[5] = { "", "\033[38;5;28m", "\033[38;5;34m", "\033[38;5;77m", "\033[38;5;157m" };
+    /* gray lines on black, like the display (whatever the terminal's own colors) */
+    static const char *shade[5] = { "", "\033[38;5;244m", "\033[38;5;248m", "\033[38;5;252m", "\033[38;5;255m" };
     struct g2_out out = { on_line, on_point, 0, 0 };
     char name[32], sc[8], cl[8], *buf, *p;
     int r, c, last = -1;
@@ -160,7 +161,7 @@ static void draw(int speed, int blink_on)
 
     buf = malloc((size_t)(rows + 2) * (cols * 24 + 32) + 512);
     p = buf;
-    p += sprintf(p, "\033[H");
+    p += sprintf(p, "\033[48;5;16m\033[H");
     for (r = 0; r < doth / 4; r++) {
         p += sprintf(p, "\033[%d;%dH", r + 1, offx + 1);
         for (c = 0; c < dotw / 2; c++) {
@@ -181,10 +182,10 @@ static void draw(int speed, int blink_on)
     text_at(NAMEDSP, 10, name);
     text_at(DSSCA, 3, sc);
     text_at(DISPCL, 1, cl);
-    p += sprintf(p, "\033[0m\033[%d;%dH\033[K\033[38;5;157m%-12s zoom %s   %s\033[0m",
+    p += sprintf(p, "\033[%d;%dH\033[K\033[38;5;250m%-12s %s   %s",
                  doth / 4 + 1, offx + 1, name, sc, blink_on ? cl : "  ");
-    p += sprintf(p, "\033[%d;1H\033[K\033[38;5;242m arrows turn/thrust   +/- zoom   n new game"
-                 "   f speed %dx   q quit\033[0m", doth / 4 + 2, speed);
+    p += sprintf(p, "\033[%d;1H\033[K\033[38;5;240m arrows turn/thrust   +/- zoom   n new game"
+                 "   f speed %dx   q quit   (a bigger window draws finer)", doth / 4 + 2, speed);
     fwrite(buf, 1, (size_t)(p - buf), stdout);
     fflush(stdout);
     free(buf);
