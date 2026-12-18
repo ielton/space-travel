@@ -1,0 +1,7 @@
+/space-travel
+/verify/pdp7run
+/verify/stdump
+/verify/shot
+/verify/webcheck
+*.dSYM/
+*.o

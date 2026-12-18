@@ -1,0 +1,2787 @@
+010000: 760015		law 13		" 13 = pbsflgs
+010001: 020025		sys sysloc	" get pbsflgs location
+010002: 055453		dac .pbson	" store in .pbson
+010003: 215176		lac pww
+010004: 050013		dac 1f
+010005: 050015		dac 2f
+010006: 215035		lac pw
+010007: 050025		dac 3f
+010010: 777740		-32
+010011: 055563		dac cplan	" cplan = -32
+010012: 113112		fld; 1:0
+010013: 000000	
+010014: 112132		fmp; 2:0
+010015: 000000	
+010016: 777777		-1
+010017: 353237		tad aexp
+010020: 053237		dac aexp
+010021: 113142		fng
+010022: 112373		fad; fpone
+010023: 015440	
+010024: 113126		fst; 3:0	" pw[i] = - (pww[i] * pww[i]) / 2 + 1
+010025: 000000	
+010026: 210013		lac 1b
+010027: 355340		tad d3
+010030: 050013		dac 1b
+010031: 050015		dac 2b
+010032: 210025		lac 3b
+010033: 355340		tad d3
+010034: 050025		dac 3b
+010035: 455563		isz cplan	" cplan++
+010036: 610012		jmp 4b		" }
+010037: 775704		law dspl-1
+010040: 040017		dac clistp
+010041: 055606		dac lanflg	" lanflg = true
+010042: 155540		dzm crflg	" crflg = false
+010043: 155607		dzm goflg	" goflg = false
+010044: 155454		dzm .pbsint	" pbsint = 0
+010045: 155610		dzm forflg	" forflg = false
+010046: 155611		dzm bacflg	" bacflg = false
+010047: 155455		dzm dspflg	"[line connecting this instruction to... - scan markup]
+010050: 155626		dzm locflg	" locflg = false
+010051: 155537		dzm locpar	"[... this instruction - scan markup]
+010052: 215346		lac d1
+010053: 055456		dac par		" par = 1
+010054: 113552		jms dispname	" dispname()
+010055: 113112		fld; prsq+4
+010056: 014235	
+010057: 113354		sqrt
+010060: 113126		fst; rpar	" rpar = sqrt(prsq[par])
+010061: 015541	
+010062: 113126		fst; y		" y = rpar
+010063: 015575	
+010064: 113126		fst; oy		" oy = y
+010065: 015603	
+010066: 113112		fld; fpone
+010067: 015440	
+010070: 113126		fst; sphi	" sphi = 1
+010071: 015612	
+010072: 113126		fst; stheta	" stehta = sphi
+010073: 015415	
+010074: 113611		jms dspsca	" dspsca()
+010075: 113112		fld; fpzero
+010076: 015423	
+010077: 113126		fst; x		" x = 0
+010100: 015572	
+010101: 113126		fst; ox		" ox = x
+010102: 015600	
+010103: 113126		fst; cphi	" cphi = ox
+010104: 015615	
+010105: 113126		fst; ctheta	" ctheta = cphi
+010106: 015420	
+010107: 775631		law displist
+010110: 020027		sys capt
+010111: 610112		jmp loop
+010112: 775704		law dspl-1
+010113: 040017		dac clistp
+010114: 110222		jms contrl	"[arrow from below points to this instruction - scan markup]
+010115: 215456		lac par
+010116: 111351		jms absxy	" absxy(par)
+010117: 110371		jms shipxy	" shipxy()
+010120: 215607		lac goflg
+010121: 741100		spa
+010122: 610163		jmp loop3	"[long dash after loop3 - scan markup]	if (!goflg) {
+010123: 113112		fld; fpzero
+010124: 015423	
+010125: 113126		fst; ax		" ax = 0
+010126: 015547	
+010127: 113126		fst; ay		" ay = 0
+010130: 015552	
+010131: 113126		fst; maxa	" maxa = 0
+010132: 015555	
+010133: 215345		lac nplan	" AC = nplan
+010134: 741000		skp
+010135: 215563		lac cplan	" AC = cplan
+010136: 355350		tad dm1		" AC--
+010137: 741100		spa
+010140: 610160		jmp loop2	" while (AC >= 0) {
+010141: 055563		dac cplan	" cplan = AC
+010142: 354127		tad fppar
+010143: 055562		dac fcplan
+010144: 235562		lac i fcplan
+010145: 055562		dac fcplan
+010146: 110604		jms updacc	" updacc()
+010147: 111427		jms displa	" displa()
+010150: 215563		lac cplan
+010151: 740200		sza
+010152: 110521		jms updpln	" if (cplan) updpln()
+010153: 215563		lac cplan
+010154: 515362		and o7
+010155: 555362		sad o7
+010156: 110222		jms contrl	" if (cplan & 7 == 7) contrl()
+010157: 610135		jmp loop1	" }
+010160: 215606		lac lanflg
+010161: 740100		sma
+010162: 111056		jms updshp	" if (!lanflg) updshp()
+010163: 113112		fld; horizv	"[a box enclosing all code from loop3 to loop4 - scan markup]
+010164: 015450	
+010165: 215426		lac scale	"[arrow drawn from box up to location above - scan markup]
+010166: 740001		cma
+010167: 355427		tad vscale
+010170: 353237		tad aexp
+010171: 053237		dac aexp
+010172: 111336		jms inscr
+010173: 610202			jmp loop4	" if ((AC = inscr(horizv / 2**(vscale-scale-1)))) {
+010174: 355351		tad o141577
+010175: 060017		dac i clistp	"[crossed out with an arrow pointint to "dac dspvel" - scan markup]
+010176: 215353		lac o164372	"[crossed out - scan markup]
+010177: 060017		dac clistp i	"[crossed out - scan markup]
+010200: 750000		cla		"[crossed out - scan markup]
+010201: 113536		jms dsplanet	"[crossed out - scan markup] dsplanet(0)
+010202: 020017		sys time "put delay here.....
+010203: 155634		dzm dispcl	" dispcl = ""
+010204: 215540		lac crflg
+010205: 740100		sma
+010206: 610212		jmp 1f		" if (crflg)
+010207: 215355		lac o20714 "cl
+010210: 055634		dac dispcl	" dispcl = "CL"
+010211: 610217		jmp 2f
+010212: 215606		lac lanflg
+010213: 740100		sma
+010214: 610217		jmp 2f		" else if (lanflg)
+010215: 215354		lac o114 "l
+010216: 055634		dac dispcl	" dispcl = "L"
+010217: 215437		lac dhalt
+010220: 060017		dac i clistp
+010221: 610112		jmp loop " check 2-display question
+010222: 000000	contrl: 0
+010223: 235453		lac i .pbson	" load push button flags
+010224: 255454		xor .pbsint
+010225: 535453		and .pbson i	" AC = (.pbson ^ .pbsint) & .pbson
+010226: 741200		sna
+010227: 610257		jmp noneon	" if (AC) {
+010230: 652000		lmq
+010231: 741110		spa ral
+010232: 020016		sys exit	" if (pbson[0]) exit()
+010233: 740100		sma
+010234: 610237		jmp 1f		" if (pbson[1]) {
+010235: 155607		dzm goflg	" goflg = false
+010236: 155540		dzm crflg	" crflg = false
+010237: 641002		lacq
+010240: 640706		als 6
+010241: 740110		sma ral
+010242: 610251		jmp 1f		" if (pbson[6]) {
+010243: 741100		spa
+010244: 610257		jmp noneon	" if (!pbson[7]) {
+010245: 455426		isz scale	" scale++
+010246: 740000		nop
+010247: 113611		jms dspsca "uprange
+010250: 610257		jmp noneon	" }
+010251: 740100		sma
+010252: 610257		jmp noneon	" if (pbson[7]) {
+010253: 777777		-1
+010254: 355426		tad scale
+010255: 055426		dac scale	" scale--
+010256: 113611		jms dspsca "downrange
+010257: 155610		dzm forflg	" forflg = false
+010260: 155611		dzm bacflg	" bacflg = false
+010261: 235453		lac i .pbson
+010262: 055454		dac .pbsint
+010263: 640702		als 2
+010264: 740100		sma
+010265: 610273		jmp 1f		" if (pbson[2]) {
+010266: 215437		lac dhalt
+010267: 055610		dac forflg	" forflg = true
+010270: 215607		lac goflg
+010271: 740100		sma
+010272: 155606		dzm lanflg	" if (!goflg) lanflg = false
+010273: 235453		lac i .pbson
+010274: 640703		als 3
+010275: 740100		sma
+010276: 610304		jmp 1f		" if (pbson[3]) {
+010277: 215437		lac dhalt
+010300: 055611		dac bacflg	" bacflg = true
+010301: 215607		lac goflg
+010302: 740100		sma
+010303: 155606		dzm lanflg	" if (!goflg) lanflg = false
+010304: 235453		lac i .pbson
+010305: 640704		als 4
+010306: 740100		sma
+010307: 610315		jmp 1f		" if (pbson[4]) {
+010310: 740010		ral
+010311: 741100		spa
+010312: 630222		jmp i contrl	" if (pbson[5]) return
+010313: 155443		dzm 9f+t	" 9f+t = false
+010314: 610322		jmp 2f
+010315: 740010		ral
+010316: 740100		sma
+010317: 630222		jmp i contrl	" if (!pbson[5]) return
+010320: 215437		lac dhalt
+010321: 055443		dac 9f+t	" 9f+t = true
+010322: 113112		fld; cphi
+010323: 015615	
+010324: 112132		fmp; sdphi
+010325: 015431	
+010326: 215443		lac 9f+t
+010327: 740100		sma
+010330: 113142		fng
+010331: 113126		fst; ftmp1	" ftmp1 = cphi * sdphi * (9f+t ? 1 : -1)
+010332: 015620	
+010333: 113112		fld; sphi
+010334: 015612	
+010335: 112132		fmp; cdphi
+010336: 015434	
+010337: 112373		fad; ftmp1
+010340: 015620	
+010341: 113126		fst; ftmp2	" ftmp2 = sphi * cdphi + ftmp1
+010342: 015623	
+010343: 113112		fld; sphi
+010344: 015612	
+010345: 112132		fmp; sdphi
+010346: 015431	
+010347: 215443		lac 9f+t
+010350: 741100		spa
+010351: 113142		fng
+010352: 113126		fst; ftmp1	" ftmp1 = sphi * sdphi * (9f+t ? -1 : 1)
+010353: 015620	
+010354: 113112		fld; cphi
+010355: 015615	
+010356: 112132		fmp; cdphi
+010357: 015434	
+010360: 112373		fad; ftmp1
+010361: 015620	
+010362: 113126		fst; cphi	" cphi = cphi * cdphi + ftmp1
+010363: 015615	
+010364: 113112		fld; ftmp2
+010365: 015623	
+010366: 113126		fst; sphi	" sphi = ftmp2
+010367: 015612	
+010370: 630222		jmp i contrl
+010371: 000000	shipxy: 0
+010372: 113112		fld; absx
+010373: 015460	
+010374: 112373		fad; x
+010375: 015572	
+010376: 113142		fng
+010377: 113126		fst; shipx	" shipx = -(absx + x)
+010400: 015564	
+010401: 113112		fld; absy
+010402: 015463	
+010403: 112373		fad; y
+010404: 015575	
+010405: 113142		fng
+010406: 113126		fst; shipy	" shipy = -(absy + y)
+010407: 015567	
+010410: 630371		jmp i shipxy
+010411: 000000	absv: 0
+010412: 155460		dzm absx
+010413: 155461		dzm absx+1
+010414: 155462		dzm absx+2
+010415: 155463		dzm absy
+010416: 155464		dzm absy+1
+010417: 155465		dzm absy+2
+010420: 055457		dac absi	" absi = AC
+010421: 741200		sna
+010422: 630411		jmp i absv	" while (absi) {
+010423: 354127		tad fppar
+010424: 055444		dac 9f+t
+010425: 110466		jms invert	" invert(absi) -> ftmp1 = px[absi], ftmp2 = py[absi]
+010426: 113112		fld; ftmp1
+010427: 015620	
+010430: 113142		fng
+010431: 112373		fad; absx
+010432: 015460	
+010433: 113126		fst; absx	" absx -= ftmp1
+010434: 015460	
+010435: 113112		fld; ftmp2
+010436: 015623	
+010437: 113142		fng
+010440: 112373		fad; absy
+010441: 015463	
+010442: 113126		fst; absy	" absy -= ftmp2
+010443: 015463	
+010444: 110466		jms invert	" invert(absi) -> ftmp1 = px[absi], ftmp2 = py[absi]
+010445: 113112		fld; ftmp1
+010446: 015620	
+010447: 112373		fad; absx
+010450: 015460	
+010451: 113126		fst; absx	" absx += ftmp1
+010452: 015460	
+010453: 113112		fld; ftmp2
+010454: 015623	
+010455: 112373		fad; absy
+010456: 015463	
+010457: 113126		fst; absy	" absy += ftmp2
+010460: 015463	
+010461: 215457		lac absi
+010462: 354170		tad ppar
+010463: 055444		dac 9f+t
+010464: 235444		lac i 9f+t	" absi = ppar[absi]
+010465: 610420		jmp 1b		" }
+010466: 000000	invert: 0
+010467: 235444		lac i 9f+t
+010470: 055562		dac fcplan
+010471: 355176		tad pww
+010472: 050503		dac 1f
+010473: 050506		dac 2f
+010474: 215562		lac fcplan
+010475: 354533		tad px
+010476: 050511		dac 3f
+010477: 215562		lac fcplan
+010500: 354674		tad py
+010501: 050515		dac 4f
+010502: 113112		fld; 1:..
+010503: 010000	
+010504: 113142		fng
+010505: 113126		fst; 2:..	" pww[par] = -pww[par]
+010506: 010000	
+010507: 110521		jms updpln	" updpln()
+010510: 113112		fld; 3:..
+010511: 010000	
+010512: 113126		fst; ftmp1	" ftmp1 = px[par]
+010513: 015620	
+010514: 113112		fld; 4:..
+010515: 010000	
+010516: 113126		fst; ftmp2	" ftmp2 = py[par]
+010517: 015623	
+010520: 630466		jmp i invert
+010521: 000000	updpln: 0
+010522: 215562		lac fcplan
+010523: 652000		lmq
+010524: 354533		tad px
+010525: 050545		dac 1f
+010526: 050564		dac 5f
+010527: 641002		lacq
+010530: 354674		tad py
+010531: 050555		dac 3f
+010532: 050566		dac 6f
+010533: 050602		dac 0f
+010534: 641002		lacq
+010535: 355035		tad pw
+010536: 050551		dac 2f
+010537: 050570		dac 7f
+010540: 641002		lacq
+010541: 355176		tad pww
+010542: 050557		dac 4f
+010543: 050576		dac 8f
+010544: 113112		fld; 1:..
+010545: 010000	
+010546: 113126		fst; ftmp1	" ftmp1 = px[fcplan]
+010547: 015620	
+010550: 112132		fmp; 2:..
+010551: 010000	
+010552: 113126		fst; ftmp2	" ftmp2 = ftmp1 * pw[fcplan]
+010553: 015623	
+010554: 113112		fld; 3:..
+010555: 010000	
+010556: 112132		fmp; 4:..
+010557: 010000	
+010560: 113142		fng
+010561: 112373		fad; ftmp2
+010562: 015623	
+010563: 113126		fst; 5:..	" px[fcplan] = - (py[fcplan] * pww[fcplan]) + ftmp2
+010564: 010000	
+010565: 113112		fld; 6:..
+010566: 010000	
+010567: 112132		fmp; 7:..
+010570: 010000	
+010571: 113126		fst; ftmp2	" ftmp2 = py[fcplan] * pw[fcplan]
+010572: 015623	
+010573: 113112		fld; ftmp1
+010574: 015620	
+010575: 112132		fmp; 8:..
+010576: 010000	
+010577: 112373		fad; ftmp2
+010600: 015623	
+010601: 113126		fst; 0:..	" py[fcplan] = ftmp1 * pww[fcplan] + ftmp2
+010602: 010000	
+010603: 630521		jmp updpln i
+010604: 000000	updacc: 0		" update acceleration
+010605: 215563		lac cplan
+010606: 555456		sad par
+010607: 610616		jmp upda2	" if (cplan != par) {
+010610: 111351		jms absxy	" absxy(cplan)
+010611: 113112		fld; absx
+010612: 015460	
+010613: 112373		fad; shipx	" FAC = absx + shipx
+010614: 015564	
+010615: 610621		jmp 1f		" } else {
+010616: 113112		fld; x
+010617: 015572	
+010620: 113142		fng		" FAC = -x
+010621: 113126		fst; absx	" absx = FAC
+010622: 015460	
+010623: 112132		fmp; absx
+010624: 015460	
+010625: 113126		fst; ftmp1	" ftmp1 = absx * absx
+010626: 015620	
+010627: 215563		lac cplan
+010630: 555456		sad par
+010631: 610637		jmp 1f		" if (cplan != par)
+010632: 113112		fld; absy
+010633: 015463	
+010634: 112373		fad; shipy	" FAC = absy + shipy
+010635: 015567	
+010636: 610642		jmp 2f
+010637: 113112		fld; y
+010640: 015575	
+010641: 113142		fng		" else FAC = -y
+010642: 113126		fst; absy
+010643: 015463	
+010644: 112132		fmp; absy
+010645: 015463	
+010646: 112373		fad; ftmp1
+010647: 015620	
+010650: 113126		fst; dtmp1	" dtmp1 = absy * absy + ftmp1
+010651: 015524	
+010652: 113354		sqrt
+010653: 113126		fst; dpar	" dpar = sqrt(dtmp1)
+010654: 015544	
+010655: 215563		lac cplan
+010656: 555456		sad par
+010657: 741000		skp
+010660: 611001		jmp upda5	" if (cplan == par) {
+010661: 113112		fld; ox
+010662: 015600	
+010663: 113142		fng
+010664: 112373		fad; x
+010665: 015572	
+010666: 113126		fst; ftmp1	" ftmp1 = -ox + x
+010667: 015620	
+010670: 112132		fmp; y
+010671: 015575	
+010672: 113126		fst; horizv	" horizv = ftmp1 * y
+010673: 015450	
+010674: 113112		fld; y
+010675: 015575	
+010676: 113142		fng
+010677: 112373		fad; oy
+010700: 015603	
+010701: 113126		fst; ftmp2	" ftmp2 = -y + oy
+010702: 015623	
+010703: 112132		fmp; x
+010704: 015572	
+010705: 112373		fad; horizv
+010706: 015450	
+010707: 112243		fdv; dpar
+010710: 015544	
+010711: 113126		fst; horizv	" horizv = (ftmp2 * x + horizv) / dpar
+010712: 015450	
+010713: 113112		fld; dpar
+010714: 015544	
+010715: 112573		fcp; rpar
+010716: 015541	
+010717: 740100		sma
+010720: 611001		jmp upda5	" if (dpar < rpar) {
+010721: 215606		lac lanflg
+010722: 741100		spa
+010723: 611001		jmp upda5	" if (!lanflg) {
+010724: 113112		fld; ftmp1
+010725: 015620	
+010726: 112132		fmp; ftmp1
+010727: 015620	
+010730: 113126		fst; ftmp1	" ftmp1 *= ftmp1
+010731: 015620	
+010732: 113112		fld; ftmp2
+010733: 015623	
+010734: 112132		fmp; ftmp2
+010735: 015623	
+010736: 112373		fad; ftmp1
+010737: 015620	
+010740: 112573		fcp; crash
+010741: 015412	
+010742: 741100		spa
+010743: 610747		jmp 1f		" if (ftmp2 * ftmp2 + ftmp1 > crash) {
+010744: 215437		lac dhalt
+010745: 055607		dac goflg	" goflg = true
+010746: 055540		dac crflg	" crflg = true
+010747: 215437		lac dhalt
+010750: 055606		dac lanflg	" lanflg = true
+010751: 113112		fld; rpar
+010752: 015541	
+010753: 112243		fdv; dpar
+010754: 015544	
+010755: 113126		fst; ftmp1	" ftmp1 = rpar / dpar
+010756: 015620	
+010757: 112132		fmp; x
+010760: 015572	
+010761: 113126		fst; x		" x *= ftmp1
+010762: 015572	
+010763: 113126		fst; ox		" ox = x
+010764: 015600	
+010765: 113112		fld;  ftmp1
+010766: 015620	
+010767: 112132		fmp; y
+010770: 015575	
+010771: 113126		fst; y		" y *= ftmp1
+010772: 015575	
+010773: 113126		fst; oy		" oy = y
+010774: 015603	
+010775: 215456		lac par
+010776: 111351		jms absxy	" absxy(par)
+010777: 110371		jms shipxy	" shipxy()
+011000: 610616		jmp upda2	" } } }
+011001: 112573		fcp; fardst
+011002: 015373	
+011003: 741100		spa
+011004: 611013		jmp 1f		" if (dpar > fardst) {
+011005: 215563		lac cplan
+011006: 741200		sna
+011007: 611013		jmp 1f		" if (cplan) {
+011010: 215437		lac dhalt
+011011: 055523		dac grvflg	" grvflg = true
+011012: 630604		jmp i updacc	" return
+011013: 155523		dzm grvflg	" grvflg = false
+011014: 215562		lac fcplan
+011015: 354372		tad accl
+011016: 051020		dac 1f
+011017: 113112		fld; 1:..
+011020: 010000	
+011021: 112243		fdv; dtmp1
+011022: 015524	
+011023: 112573		fcp; maxa
+011024: 015555	
+011025: 741100		spa
+011026: 611033		jmp 2f		" if (accl[fcplan] / dtmp1 > maxa) {
+011027: 113126		fst; maxa	" maxa = accl[fcplan] / dtmp1
+011030: 015555	
+011031: 215563		lac cplan
+011032: 055560		dac maxj	" maxj = cplan
+011033: 112243		fdv; dpar
+011034: 015544	
+011035: 113126		fst; ftmp1	" ftmp1 = (accl[fcplan] / dtmp1) / dpar
+011036: 015620	
+011037: 112132		fmp; absx
+011040: 015460	
+011041: 112373		fad; ax
+011042: 015547	
+011043: 113126		fst; ax		" ax += ftmp1 * absx
+011044: 015547	
+011045: 113112		fld; ftmp1
+011046: 015620	
+011047: 112132		fmp; absy
+011050: 015463	
+011051: 112373		fad; ay
+011052: 015552	
+011053: 113126		fst; ay		" ay += ftmp1 * absy
+011054: 015552	
+011055: 630604		jmp i updacc
+011056: 000000	updshp: 0
+011057: 215610		lac forflg
+011060: 741100		spa
+011061: 611065		jmp .+4
+011062: 215611		lac bacflg
+011063: 740100		sma
+011064: 611135		jmp 3f		" if (forflg || bacflg) {
+011065: 113112		fld; ascale	" FAC = ascale
+011066: 015430	
+011067: 215610		lac  forflg
+011070: 740100		sma
+011071: 611100		jmp 1f
+011072: 215611		lac bacflg
+011073: 740100		sma
+011074: 611101		jmp 1f+1
+011075: 113112		fld; fpzero	" if (forflg && bacflg) FAC = 0
+011076: 015423	
+011077: 611107		jmp 2f
+011100: 113142		fng		" if (!forflg) FAC = -FAC
+011101: 215426		lac scale
+011102: 353237		tad aexp
+011103: 053237		dac aexp	" FAC = FAC * 2**scale
+011104: 215610		lac forflg
+011105: 740100		sma
+011106: 611111		jmp .+3
+011107: 215536		lac accflg	"[arrow pointing here from the text "how to set?" - scan markup]
+011110: 740100		sma
+011111: 611114		jmp .+3
+011112: 112373		fad; maxa	" if (accflg) FAC += maxa
+011113: 015555	
+011114: 113142		fng		" FAC = -FAC
+011115: 113126		fst; ftmp1
+011116: 015620	
+011117: 112132		fmp; ctheta
+011120: 015420	
+011121: 112373		fad; ax
+011122: 015547	
+011123: 113126		fst; ax		" ax += ftmp1 * ctheta
+011124: 015547	
+011125: 113112		fld; ftmp1
+011126: 015620	
+011127: 112132		fmp; stheta
+011130: 015415	
+011131: 112373		fad; ay
+011132: 015552	
+011133: 113126		fst; ay		" ay += ftmp1 * stheta
+011134: 015552	
+011135: 113112		fld; ox
+011136: 015600	
+011137: 113142		fng
+011140: 112373		fad; ax
+011141: 015547	
+011142: 113126		fst; ftmp1	" ftmp1 = -ox + ax
+011143: 015620	
+011144: 113112		fld; x
+011145: 015572	
+011146: 213237		lac aexp
+011147: 355346		tad d1
+011150: 053237		dac aexp
+011151: 112373		fad; ftmp1
+011152: 015620	
+011153: 113126		fst; ftmp1	" ftmp1 += x*2
+011154: 015620	
+011155: 113112		fld; x
+011156: 015572	
+011157: 113126		fst; ox		" ox = x
+011160: 015600	
+011161: 113112		fld; ftmp1
+011162: 015620	
+011163: 113126		fst; x		" x = ftmp1
+011164: 015572	
+011165: 113112		fld; oy
+011166: 015603	
+011167: 113142		fng
+011170: 112373		fad; ay
+011171: 015552	
+011172: 113126		fst; ftmp1	" ftmp1 = -oy + ay
+011173: 015620	
+011174: 113112		fld; y
+011175: 015575	
+011176: 213237		lac aexp
+011177: 355346		tad d1
+011200: 053237		dac aexp
+011201: 112373		fad; ftmp1
+011202: 015620	
+011203: 113126		fst; ftmp1	" ftmp1 += y*2
+011204: 015620	
+011205: 113112		fld; y
+011206: 015575	
+011207: 113126		fst; oy		" oy = y
+011210: 015603	
+011211: 113112		fld; ftmp1
+011212: 015620	
+011213: 113126		fst; y		" y = ftmp1
+011214: 015575	
+011215: 215456		lac par
+011216: 555560		sad maxj
+011217: 631056		jmp i updshp	" if (par == maxj) return
+011220: 111351		jms absxy	" absxy(par)
+011221: 110371		jms shipxy	" shipxy()
+011222: 215456		lac par
+011223: 110411		jms absv	" absv(par)
+011224: 113112		fld; ox
+011225: 015600	
+011226: 113142		fng
+011227: 112373		fad; x
+011230: 015572	
+011231: 112373		fad; absx
+011232: 015460	
+011233: 113126		fst; ox		" ox = -ox + x + absx
+011234: 015600	
+011235: 113112		fld; oy
+011236: 015603	
+011237: 113142		fng
+011240: 112373		fad; y
+011241: 015575	
+011242: 112373		fad; absy
+011243: 015463	
+011244: 113126		fst; oy		" oy = -oy + y + absy
+011245: 015603	
+011246: 215560		lac maxj
+011247: 055456		dac par		" par = maxj
+011250: 110411		jms absv	" absv(par)
+011251: 113112		fld; ox
+011252: 015600	
+011253: 113142		fng
+011254: 112373		fad; absx
+011255: 015460	
+011256: 113126		fst; ox		" ox = -ox + absx
+011257: 015600	
+011260: 113112		fld; oy
+011261: 015603	
+011262: 113142		fng
+011263: 112373		fad; absy
+011264: 015463	
+011265: 113126		fst; oy		" oy = -oy + absy
+011266: 015603	
+011267: 215456		lac par
+011270: 111351		jms absxy	" absxy(par)
+011271: 113112		fld; absx
+011272: 015460	
+011273: 112373		fad; shipx
+011274: 015564	
+011275: 113142		fng
+011276: 113126		fst; x		" x = -(absx + shipx)
+011277: 015572	
+011300: 112373		fad; ox
+011301: 015600	
+011302: 113126		fst; ox		" ox += x
+011303: 015600	
+011304: 113112		fld; absy
+011305: 015463	
+011306: 112373		fad; shipy
+011307: 015567	
+011310: 113142		fng
+011311: 113126		fst; y		" y = -(absy + shipy)
+011312: 015575	
+011313: 112373		fad; oy
+011314: 015603	
+011315: 113126		fst; oy		" oy += y
+011316: 015603	
+011317: 215456		lac par
+011320: 354127		tad fppar
+011321: 051326		dac 1f
+011322: 231326		lac i 1f
+011323: 354231		tad prsq
+011324: 051326		dac 1f
+011325: 113112		fld; 1:..
+011326: 010000	
+011327: 113354		sqrt
+011330: 113126		fst; rpar	" rpar = sqrt(prsq[par])
+011331: 015541	
+011332: 113611		jms dspsca	" dspsca()
+011333: 215456		lac par
+011334: 113552		jms dispname	" dispname(par)
+011335: 631056		jmp i updshp
+011336: 000000	inscr: 0		" in screen
+011337: 113142		fng
+011340: 113150		fix		" AC = (int) -FAC
+011341: 355356		tad d383	" AC += 383
+011342: 741100		spa
+011343: 631336		jmp i inscr	" if (AC < 0) return
+011344: 355357		tad dm768	" AC -= 768
+011345: 740100		sma		" if (AC >= 0) return
+011346: 631336		jmp i inscr
+011347: 451336		isz inscr
+011350: 631336		jmp i inscr	" return AC
+011351: 000000	absxy: 0
+011352: 741200		sna
+011353: 611420		jmp 7f		" if (AC) {
+011354: 652000		lmq
+011355: 211371		lac fldins
+011356: 051373		dac 2f-1	" C(2f-1) = fld
+011357: 051404		dac 4f-1	" C(4f-1) = fld
+011360: 641002		lacq
+011361: 055457		dac absi	" absi = AC
+011362: 741200		sna
+011363: 631351		jmp i absxy	" if (!absi) return
+011364: 354127		tad fppar
+011365: 055445		dac 9f+t
+011366: 235445		lac i 9f+t
+011367: 354533		tad px
+011370: 051374		dac 2f
+011371: 113112		fld; absx
+011372: 015460	
+011373: 112373		fad; 2:..
+011374: 010000	
+011375: 113126		fst; absx	" if (i==0) absx = px[absi]; else absx += px[absi]
+011376: 015460	
+011377: 235445		lac i 9f+t
+011400: 354674		tad py
+011401: 051405		dac 4f
+011402: 113112		fld; absy
+011403: 015463	
+011404: 112373		fad; 4:..
+011405: 010000	
+011406: 113126		fst; absy	" if (i==0) absy = py[absi]; else absy += py[absi]
+011407: 015463	
+011410: 211313		lac fadins
+011411: 051373		dac 2b-1
+011412: 051404		dac 4b-1
+011413: 215457		lac absi
+011414: 354170		tad ppar
+011415: 055445		dac 9f+t
+011416: 235445		lac i 9f+t	" AC = ppar[absi]
+011417: 611361		jmp 1b		" }
+011420: 155460		dzm absx	" absx = 0
+011421: 155461		dzm absx+1
+011422: 155462		dzm absx+2
+011423: 155463		dzm absy	" absy = 0
+011424: 155464		dzm absy+1
+011425: 155465		dzm absy+2
+011426: 631351		jmp i absxy	" }
+011427: 000000	displa: 0
+011430: 215537		lac locpar
+011431: 555563		sad cplan
+011432: 741000		skp
+011433: 611511		jmp 2f		" if (cplan == locpar) {
+011434: 215626		lac locflg	"[arrow points here from the text "how to set?" - scan markup]
+011435: 740100		sma
+011436: 611501		jmp 1f		" if (locflg) {
+011437: 113112		fld; cphi	"[-\                     - scan markup]
+011440: 015615	
+011441: 112132		fmp; absy	"[  |			 - scan markup]
+011442: 015463	
+011443: 113126		fst; ftmp1	"[  |			 - scan markup] ftmp1 = cphi * absy
+011444: 015620	
+011445: 113112		fld; sphi	"[  |			 - scan markup]
+011446: 015612	
+011447: 112132		fmp; absx	"[  |			 - scan markup]
+011450: 015460	
+011451: 112373		fad; ftmp1	"[  |			 - scan markup]
+011452: 015620	
+011453: 112243		fdv; dpar	"[  |			 - scan markup]
+011454: 015544	
+011455: 113126		fst; stheta	"[  \  lock calculation	 - scan markup] stheta = (sphi * absx + ftmp1) / dpar
+011456: 015415	
+011457: 113112		fld; sphi	"[  /			 - scan markup]
+011460: 015612	
+011461: 112132		fmp; absy	"[  |			 - scan markup]
+011462: 015463	
+011463: 113142		fng		"[  |			 - scan markup]
+011464: 113126		fst; ftmp1	"[  |			 - scan markup] ftmp1 = - (sphi * absy)
+011465: 015620	
+011466: 113112		fld; cphi	"[  |			 - scan markup]
+011467: 015615	
+011470: 112132		fmp; absx	"[  |			 - scan markup]
+011471: 015460	
+011472: 112373		fad; ftmp1	"[  |			 - scan markup]
+011473: 015620	
+011474: 112243		fdv; dpar	"[  |			 - scan markup]
+011475: 015544	
+011476: 113126		fst; ctheta	"[  |			 - scan markup] ctheta = (cphi * absx + ftmp1) / dpar
+011477: 015420	
+011500: 611511		jmp 2f		"[-/			 - scan markup]
+011501: 113112		fld; sphi
+011502: 015612	
+011503: 113126		fst; stheta	" stheta = sphi
+011504: 015415	
+011505: 113112		fld; cphi
+011506: 015615	
+011507: 113126		fst; ctheta	" ctheta = cphi
+011510: 015420	
+011511: 113112		fld; absx
+011512: 015460	
+011513: 112670		sfmp; ctheta
+011514: 015420	
+011515: 113126		fst; ftmp1	" ftmp1 = absx * ctheta
+011516: 015620	
+011517: 113112		fld; absy
+011520: 015463	
+011521: 112670		sfmp; stheta
+011522: 015415	
+011523: 112373		fad; ftmp1
+011524: 015620	
+011525: 213237		lac aexp
+011526: 740001		cma
+011527: 355426		tad scale
+011530: 740001		cma
+011531: 053237		dac aexp
+011532: 113126		fst; spy	" spy = (absy * stheta + ftmp1) / 2**scale
+011533: 015477	
+011534: 155522		dzm inflg	" inflg = false
+011535: 111336		jms inscr
+011536: 611552			jmp 1f	" if ((AC = inscr(spy))) {
+011537: 355360		tad o145777
+011540: 060017		dac clistp i
+011541: 111554		jms rotx	" rotx()
+011542: 215437		lac dhalt
+011543: 055522		dac inflg	" inflg = true
+011544: 111336		jms inscr
+011545: 611552			jmp 1f	" if ((AC = inscr(spx))) {
+011546: 355352		tad o161577
+011547: 060017		dac i clistp
+011550: 215563		lac cplan
+011551: 113536		jms dsplanet	" dsplanet(cplan)
+011552: 111751		jms drcirc	" drcirc()
+011553: 631427		jmp i displa
+011554: 000000	rotx: 0
+011555: 113112		fld; absx
+011556: 015460	
+011557: 112670		sfmp; stheta
+011560: 015415	
+011561: 113126		fst; ftmp1	" ftmp1 = absx * stheta
+011562: 015620	
+011563: 113112		fld; absy
+011564: 015463	
+011565: 112670		sfmp; ctheta
+011566: 015420	
+011567: 113142		fng
+011570: 112373		fad; ftmp1
+011571: 015620	
+011572: 213237		lac aexp
+011573: 740001		cma
+011574: 355426		tad scale
+011575: 740001		cma
+011576: 053237		dac aexp
+011577: 113126		fst; spx	" spx = (-(absy * ctheta) + ftmp1) / 2**scale
+011600: 015474	
+011601: 631554		jmp i rotx
+011602: 000000	surf: 0
+011603: 777777		-1
+011604: 355516		tad setx
+011605: 740001		cma
+011606: 055534		dac tsetx	" tsetx = -setx
+011607: 215516		lac setx
+011610: 355351		tad o141577
+011611: 060017		dac i clistp
+011612: 777777		-1
+011613: 355517		tad sety
+011614: 740001		cma
+011615: 055535		dac tsety	" tsety = -sety
+011616: 215517		lac sety
+011617: 355361		tad o165777
+011620: 060017		dac clistp i
+011621: 215520		lac narcs
+011622: 055521		dac nt		" nt = narcs
+011623: 113112		fld; wx
+011624: 015502	
+011625: 113126		fst; twx	" twx = wx
+011626: 015510	
+011627: 113112		fld; wy
+011630: 015505	
+011631: 113126		fst; twy	" twy = wy
+011632: 015513	
+011633: 113112		fld; v
+011634: 015466	
+011635: 113142		fng
+011636: 113126		fst; v		" v = -v
+011637: 015466	
+011640: 113112		fld; v
+011641: 015466	
+011642: 112670		sfmp; twy
+011643: 015513	
+011644: 113142		fng
+011645: 113126		fst; ftmp1	" ftmp1 = -(v * twy)
+011646: 015620	
+011647: 113112		fld; vv
+011650: 015471	
+011651: 112670		sfmp; twx
+011652: 015510	
+011653: 112373		fad; ftmp1
+011654: 015620	
+011655: 113126		fst; ftmp2	" ftmp2 = vv * twx + ftmp1
+011656: 015623	
+011657: 113112		fld; v
+011660: 015466	
+011661: 112670		sfmp; twx
+011662: 015510	
+011663: 113126		fst; ftmp1	" ftmp1 = v * twx
+011664: 015620	
+011665: 113112		fld; vv
+011666: 015471	
+011667: 112670		sfmp; twy
+011670: 015513	
+011671: 112373		fad; ftmp1
+011672: 015620	
+011673: 113126		fst; twy	" twy = vv * twy + ftmp1
+011674: 015513	
+011675: 112373		fad; spy
+011676: 015477	
+011677: 111336		jms inscr
+011700: 611747			jmp 1f	" if (!(AC = inscr(twy + spy))) return false
+011701: 355535		tad tsety
+011702: 055533		dac dely	" dely = AC + tsety
+011703: 740001		cma
+011704: 355346		tad d1
+011705: 355535		tad tsety
+011706: 055535		dac tsety	" tsety -= dely
+011707: 113112		fld; ftmp2
+011710: 015623	
+011711: 113126		fst; twx	" twx = ftmp2
+011712: 015510	
+011713: 112373		fad; spx
+011714: 015474	
+011715: 111336		jms inscr
+011716: 611747			jmp 1f	" if (!(AC = inscr(twx + spx))) return false
+011717: 355534		tad tsetx
+011720: 055532		dac delx	" delx = res + tsetx
+011721: 740001		cma
+011722: 355346		tad d1
+011723: 355534		tad tsetx
+011724: 055534		dac tsetx	" tsetx -= delx
+011725: 215532		lac delx
+011726: 740100		sma
+011727: 611732		jmp .+3
+011730: 740001		cma
+011731: 355366		tad o41
+011732: 660706		alss 6
+011733: 055532		dac delx
+011734: 215533		lac dely
+011735: 740100		sma
+011736: 611741		jmp .+3
+011737: 740001		cma
+011740: 355366		tad o41
+011741: 355532		tad delx
+011742: 355367		tad o220000
+011743: 060017		dac i clistp
+011744: 455521		isz nt		" nt++
+011745: 611640		jmp 2b		" }
+011746: 631602		jmp i surf	" return true
+011747: 451602		isz surf
+011750: 631602		jmp i surf
+011751: 000000	drcirc: 0		" draw circle
+011752: 215523		lac grvflg
+011753: 741100		spa
+011754: 631751		jmp i drcirc	" if (grvflg) return
+011755: 215562		lac fcplan
+011756: 354231		tad prsq
+011757: 051761		dac .+2
+011760: 113112		fld; ..
+011761: 010000	
+011762: 113354		sqrt
+011763: 213237		lac aexp
+011764: 740001		cma
+011765: 355426		tad scale
+011766: 740001		cma
+011767: 053237		dac aexp
+011770: 113126		fst; dtmp1	" dtmp1 = sqrt(prsq[fcplan]) / (2**scale)
+011771: 015524	
+011772: 112573		fcp; thrs
+011773: 015404	
+011774: 741100		spa
+011775: 631751		jmp i drcirc	" if (dtmp1 < thrs) return
+011776: 113142		fng
+011777: 215544		lac dpar
+012000: 740001		cma
+012001: 355426		tad scale
+012002: 740001		cma
+012003: 055544		dac dpar	" dpar /= (2**scale)
+012004: 112373		fad; dpar
+012005: 015544	
+012006: 112730		sfdv; dpar
+012007: 015544	
+012010: 113126		fst; dtmp2	" dtmp2 = (-dtmp1 + dpar) / dpar
+012011: 015527	
+012012: 112670		sfmp; spy
+012013: 015477	
+012014: 113126		fst; wy		" wy = dtmp2 * spy
+012015: 015505	
+012016: 111336		jms inscr	" if (!(AC = inscr(wy)))
+012017: 631751			jmp i drcirc	" return
+012020: 055517		dac sety	" sety = AC
+012021: 215522		lac inflg
+012022: 740100		sma
+012023: 111554		jms rotx	" if (!inflg) rotx()
+012024: 113112		fld; dtmp2
+012025: 015527	
+012026: 112670		sfmp; spx
+012027: 015474	
+012030: 113126		fst; wx		" wx = dtmp2 * spx
+012031: 015502	
+012032: 111336		jms inscr	" if (!(AC = inscr(wx)))
+012033: 631751			jmp i drcirc	" return
+012034: 055516		dac setx	" setx = AC
+012035: 113112		fld; spy
+012036: 015477	
+012037: 113142		fng
+012040: 112373		fad; wy
+012041: 015505	
+012042: 113126		fst; wy		" wy -= spy
+012043: 015505	
+012044: 113112		fld; spx
+012045: 015474	
+012046: 113142		fng
+012047: 112373		fad; wx
+012050: 015502	
+012051: 113126		fst; wx		" wx -= spx
+012052: 015502	
+012053: 113112		fld; dtmp1
+012054: 015524	
+012055: 112670		sfmp; pid10	" FAC = dtmp1 * pid10
+012056: 015401	
+012057: 112573		fcp; f400
+012060: 015407	
+012061: 741100		spa
+012062: 612066		jmp 1f		" if (FAC > 400) {
+012063: 215370		lac d400
+012064: 055520		dac narcs	" narcs = 400
+012065: 612075		jmp 2f		" } else {
+012066: 113150		fix		" AC = (int) FAC
+012067: 355371		tad dm20
+012070: 741100		spa
+012071: 750000		cla		" if (AC - 20 < 0) AC = 0
+012072: 355347		tad d20		" AC += 20
+012073: 055520		dac narcs	" narcs = AC
+012074: 113201		flt		" }
+012075: 113126		fst; dtmp1
+012076: 015524	
+012077: 777777		-1
+012100: 355520		tad narcs
+012101: 740001		cma
+012102: 055520		dac narcs	" narcs = -narcs
+012103: 113112		fld; f2pi
+012104: 015376	
+012105: 112730		sfdv; dtmp1
+012106: 015524	
+012107: 113126		fst; v		" v = f2pi / dtmp1
+012110: 015466	
+012111: 112670		sfmp; v
+012112: 015466	
+012113: 777777		-1
+012114: 353237		tad aexp
+012115: 053237		dac aexp
+012116: 113142		fng
+012117: 112373		fad; fpone
+012120: 015440	
+012121: 113126		fst; vv		" vv = -(v*v)/2 + 1
+012122: 015471	
+012123: 215372		lac o40004	" intens 0
+012124: 060017		dac i clistp
+012125: 111602		jms surf
+012126: 631751			jmp i drcirc	" if (surf()) return
+012127: 111602		jms surf
+012130: 631751			jmp i drcirc	" if (surf()) return
+012131: 631751		jmp i drcirc
+012132: 000000	q:0
+012133: 232132	  lac i q
+012134: 112642	  garg
+012135: 452132	  isz q
+012136: 777777	  -1
+012137: 353237	  tad aexp
+012140: 353242	  tad hexp
+012141: 053237	  dac aexp
+012142: 213241	  lac ans
+012143: 652000	  lmq
+012144: 213240	  lac ams
+012145: 745200	  sna cll
+012146: 612237	  jmp 2f
+012147: 640601	  lls 1
+012150: 052175	  dac 3f
+012151: 052214	  dac 4f
+012152: 641002	  lacq
+012153: 052167	  dac 1f
+012154: 213244	  lac hls
+012155: 652000	  lmq
+012156: 213243	  lac hms
+012157: 745200	  sna cll
+012160: 612237	  jmp 2f
+012161: 640601	  lls 1
+012162: 053243	  dac hms
+012163: 641002	  lacq
+012164: 053244	  dac hls
+012165: 213243	  lac hms
+012166: 653122	  mul
+012167: 000000	1:0
+012170: 053241	  dac ans
+012171: 641002	  lacq
+012172: 053235	  dac ce10
+012173: 213244	  lac hls
+012174: 653122	  mul
+012175: 000000	3:0
+012176: 053240	  dac ams
+012177: 641002	  lacq
+012200: 353235	  tad ce10
+012201: 750010	  glk
+012202: 153235	  dzm ce10
+012203: 353240	  tad ams
+012204: 745400	  szl cll
+012205: 453235	  isz ce10
+012206: 353241	  tad ans
+012207: 745400	  szl cll
+012210: 453235	  isz ce10
+012211: 053241	  dac ans
+012212: 213243	  lac hms
+012213: 653122	  mul
+012214: 000000	4:0
+012215: 053240	  dac ams
+012216: 641002	  lacq
+012217: 353241	  tad ans
+012220: 745400	  szl cll
+012221: 453235	  isz ce10
+012222: 652000	  lmq
+012223: 213235	  lac ce10
+012224: 353240	  tad ams
+012225: 740100	  sma
+012226: 612232	  jmp 5f
+012227: 453237	  isz aexp
+012230: 740000	  nop
+012231: 640501	  lrs 1
+012232: 253504	5:xor rsign
+012233: 053240	  dac ams
+012234: 641002	  lacq
+012235: 053241	  dac ans
+012236: 632132	  jmp i q
+012237: 153237	2:dzm aexp
+012240: 153240	  dzm ams
+012241: 153241	  dzm ans
+012242: 632132	  jmp i q
+012243: 000000	q:0
+012244: 232243	  lac i q
+012245: 112642	  garg
+012246: 452243	  isz q
+012247: 213243	  lac hms
+012250: 741200	  sna
+012251: 020001	  sys save
+012252: 740010	  ral		"[box drawn around instruction - scan markup]
+012253: 052271	  dac 2f	"[separate box around the three dac instructions - scan markup]
+012254: 052301	  dac 3f
+012255: 052311	  dac 4f
+012256: 777777	  -1
+012257: 353242	  tad hexp	"[-\							- scan markup]
+012260: 740001	  cma		"[  | delta aep???					- scan markup]
+012261: 353237	  tad aexp	"[  |							- scan markup]
+012262: 053237	  dac aexp	"[-/                             / Ams \		- scan markup]
+012263: 213241	  lac ans	"[hand written to the right: Rem | --- |    Hls???	- scan markup]
+012264: 652000	  lmq		"[                               \ Hms /   -----	- scan markup]
+012265: 213240	  lac ams	"[circle around ams            ----------   Hms		- scan markup]
+012266: 745200	  sna cll	"[                                 Hms			- scan markup]
+012267: 612370	  jmp 8f
+012270: 640323	  div
+012271: 000000	2:0
+012272: 741400	  szl
+012273: 020001	  sys save
+012274: 053235	  dac ce10	"[arrow pointing from ce10 to "REm"            +-----+-----+	- scan markup]
+012275: 641002	  lacq          "[                   handwritten to the right: |  A  |+ B  |	- scan markup]
+012276: 052323	  dac 5f	"[circle around 5f                             +-----+-----+	- scan markup]
+012277: 213235	  lac ce10	"[                                             |  C  |+ D  |	- scan markup]
+012300: 650323	  frdiv		"[                                             +-----+-----+	- scan markup]
+012301: 000000	3:0		"[line from 3:0 to a circled "Hms"				- scan markup]
+012302: 741400	  szl
+012303: 020001	  sys save
+012304: 641002	  lacq
+012305: 053235	  dac ce10	"[line from ce10 to text "Q1"	- scan markup]
+012306: 213244	  lac hls
+012307: 513521	  and o377777
+012310: 650323	  frdiv		"[                            X		- scan markup]
+012311: 000000	4:0		"[handwritten to the right: -----	- scan markup]
+012312: 741400	  szl		"[                           A+B	- scan markup]
+012313: 020001	  sys save
+012314: 641002	  lacq
+012315: 052271	  dac 2b	"[circle around 2b with arrow pointing to the right
+012316: 751100	  spa cla
+012317: 777777	  -1		"[vertical line to the right of instructions... - scan markup]
+012320: 352271	  tad 2b
+012321: 744000	  cll		"[underlined    ...vertical line ends here - scan markup]
+012322: 653122	  mul
+012323: 000000	5:0		"[line from 5:0 to "Q" - scan markup]
+012324: 152271	  dzm 2b
+012325: 741100	  spa
+012326: 452271	  isz 2b
+012327: 640601	  lls 1
+012330: 052301	  dac 3b
+012331: 641002	  lacq
+012332: 741100	  spa
+012333: 452301	  isz 3b
+012334: 741000	  skp
+012335: 452271	  isz 2b
+012336: 213235	  lac ce10	"[lac ce10 circled - scan markup]
+012337: 652000	  lmq
+012340: 212301	  lac 3b
+012341: 741200	  sna
+012342: 612352	  jmp 6f	"[arrow pointing down starts to the right of 6f - scan markup]
+012343: 740001	  cma
+012344: 355346	  tad d1
+012345: 744002	  stl
+012346: 353235	  tad ce10
+012347: 652000	  lmq
+012350: 741400	  szl
+012351: 452271	  isz 2b
+012352: 212271	6:lac 2b	"[arrow above points to between this instruction and the next one - scan markup]
+012353: 740100	  sma
+012354: 355346	  tad d1
+012355: 352323	  tad 5b
+012356: 744100	  sma cll
+012357: 612363	  jmp 7f
+012360: 640501	  lrs 1
+012361: 453237	  isz aexp
+012362: 740000	  nop
+012363: 253504	7:xor rsign
+012364: 053240	  dac ams
+012365: 641002	  lacq
+012366: 053241	  dac ans
+012367: 632243	  jmp i q
+012370: 153237	8:dzm aexp
+012371: 153240	  dzm ams
+012372: 632243	  jmp i q
+012373: 000000	q:0
+012374: 232373	  lac i q
+012375: 112642	  garg
+012376: 452373	  isz q
+012377: 213243	  lac hms
+012400: 741200	  sna
+012401: 612503	  jmp 4f
+012402: 213240	  lac ams
+012403: 741200	  sna
+012404: 612514	  jmp 8f
+012405: 213237	7:lac aexp
+012406: 740001	  cma
+012407: 353242	  tad hexp
+012410: 740100	  sma
+012411: 612507	  jmp 5f
+012412: 053235	  dac ce10
+012413: 353514	  tad d34
+012414: 751100	  spa cla
+012415: 612477	  jmp 0f
+012416: 213235	  lac ce10
+012417: 740001	  cma
+012420: 355346	  tad d1
+012421: 253512	  xor o640500
+012422: 052427	  dac 1f
+012423: 213244	  lac hls
+012424: 652000	  lmq
+012425: 213243	  lac hms
+012426: 744000	  cll
+012427: 640500	1:lrs 0
+012430: 053243	  dac hms
+012431: 641002	  lacq
+012432: 053244	  dac hls
+012433: 213504	  lac rsign
+012434: 740100	  sma
+012435: 612446	  jmp 2f
+012436: 213244	  lac hls
+012437: 744001	  cll cma
+012440: 355346	  tad d1
+012441: 053244	  dac hls
+012442: 213243	  lac hms
+012443: 741401	  szl cma
+012444: 355346	  tad d1
+012445: 053243	  dac hms
+012446: 213240	2:lac ams
+012447: 744020	  rcr
+012450: 053240	  dac ams
+012451: 213241	  lac ans
+012452: 740020	  rar
+012453: 744000	  cll
+012454: 353244	  tad hls
+012455: 053241	  dac ans
+012456: 750010	  glk
+012457: 353240	  tad ams
+012460: 353243	  tad hms
+012461: 053240	  dac ams
+012462: 740100	  sma
+012463: 612475	  jmp 3f
+012464: 213241	  lac ans
+012465: 744001	  cma cll
+012466: 355346	  tad d1
+012467: 053241	  dac ans
+012470: 213240	  lac ams
+012471: 741401	  szl cma
+012472: 355346	  tad d1
+012473: 053240	  dac ams
+012474: 213511	  lac o400000
+012475: 453237	3:isz aexp
+012476: 740000	  nop
+012477: 253236	0:xor asign
+012500: 513511	  and o400000
+012501: 053504	  dac rsign
+012502: 112542	  fno
+012503: 213240	4:lac ams
+012504: 253504	  xor rsign
+012505: 053240	  dac ams
+012506: 632373	  jmp i q
+012507: 112516	5:jms 6f
+012510: 213504	  lac rsign
+012511: 253236	  xor asign
+012512: 053236	  dac asign
+012513: 612405	  jmp 7b
+012514: 112516	8:jms 6f
+012515: 612503	  jmp 4b
+012516: 000000	6:0
+012517: 213241	  lac ans
+012520: 652000	  lmq
+012521: 213244	  lac hls
+012522: 053241	  dac ans
+012523: 641002	  lacq
+012524: 053244	  dac hls
+012525: 213240	  lac ams
+012526: 652000	  lmq
+012527: 213243	  lac hms
+012530: 053240	  dac ams
+012531: 641002	  lacq
+012532: 053243	  dac hms
+012533: 213242	  lac hexp
+012534: 652000	  lmq
+012535: 213237	  lac aexp
+012536: 053242	  dac hexp
+012537: 641002	  lacq
+012540: 053237	  dac aexp
+012541: 632516	  jmp i 6b
+012542: 000000	q:0
+012543: 213241	  lac ans
+012544: 553240	  sad ams
+012545: 744200	  sza cll
+012546: 612552	  jmp 1f
+012547: 153237	  dzm aexp
+012550: 153504	  dzm rsign
+012551: 632542	  jmp i q
+012552: 652000	1:lmq
+012553: 213240	  lac ams
+012554: 513513	  and o200000
+012555: 740200	  sza
+012556: 632542	  jmp i q
+012557: 213240	  lac ams
+012560: 744000	  cll
+012561: 640444	  norm 36
+012562: 053240	  dac ams
+012563: 641002	  lacq
+012564: 053241	  dac ans
+012565: 641001	  lacs
+012566: 353515	  tad o777743
+012567: 740001	  cma
+012570: 353237	  tad aexp
+012571: 053237	  dac aexp
+012572: 632542	  jmp i q
+012573: 000000	q:0
+012574: 232573	  lac i q
+012575: 112642	  garg
+012576: 452573	  isz q
+012577: 213504	  lac rsign
+012600: 741100	  spa
+012601: 612636	  jmp 1f
+012602: 213240	  lac ams
+012603: 052641	  dac 5f
+012604: 253236	  xor asign
+012605: 053240	  dac ams
+012606: 741200	  sna
+012607: 612621	  jmp 2f
+012610: 213243	  lac hms
+012611: 741201	  sna cma
+012612: 612623	  jmp 3f
+012613: 213242	  lac hexp
+012614: 740001	  cma
+012615: 355346	  tad d1
+012616: 353237	  tad aexp
+012617: 740200	  sza
+012620: 612634	  jmp 4f
+012621: 213243	2:lac hms
+012622: 740001	  cma
+012623: 355346	3:tad d1
+012624: 352641	  tad 5f
+012625: 740200	  sza
+012626: 612634	  jmp 4f
+012627: 213244	  lac hls
+012630: 740001	  cma
+012631: 355346	  tad d1
+012632: 353241	  tad ans
+012633: 740200	  sza
+012634: 253236	4:xor asign
+012635: 632573	  jmp i q
+012636: 213240	1:lac ams
+012637: 255346	  xor d1
+012640: 632573	  jmp i q
+012641: 000000	5:0
+012642: 000000	q: 0
+012643: 355350	   tad dm1
+012644: 040010	   dac 8
+012645: 220010	   lac i 8
+012646: 053242	   dac hexp
+012647: 220010	   lac i 8
+012650: 652000	   lmq
+012651: 513521	   and o377777
+012652: 053243	   dac hms
+012653: 220010	   lac i 8
+012654: 053244	   dac hls
+012655: 641002	   lacq
+012656: 253240	   xor ams
+012657: 513511	   and o400000
+012660: 053504	   dac rsign
+012661: 213240	   lac ams
+012662: 513511	   and o400000
+012663: 053236	   dac asign
+012664: 213240	   lac ams
+012665: 513521	   and o377777
+012666: 053240	   dac ams
+012667: 632642	   jmp i q
+012670: 000000	q: 0
+012671: 232670	  lac i q
+012672: 112642	  garg
+012673: 452670	  isz q
+012674: 777777	   -1
+012675: 353237	  tad aexp
+012676: 353242	  tad hexp
+012677: 053237	  dac aexp
+012700: 213240	   lac ams
+012701: 745210	   sna rcl
+012702: 612725	   jmp 2f
+012703: 652000	   lmq
+012704: 213243	   lac hms
+012705: 745210	   sna rcl
+012706: 612725	   jmp 2f
+012707: 052711	   dac .+2
+012710: 641122	   0641122; 0
+012711: 000000	
+012712: 740100	   sma
+012713: 612722	   jmp 1f
+012714: 744020	   rcr
+012715: 253504	   xor rsign
+012716: 053240	   dac ams
+012717: 453237	   isz aexp
+012720: 632670	   jmp i q
+012721: 632670	   jmp i q
+012722: 253504	   xor rsign
+012723: 053240	   dac ams
+012724: 632670	   jmp i q
+012725: 153237	   dzm aexp
+012726: 153240	  dzm ams
+012727: 632670	  jmp i q
+012730: 000000	q: 0
+012731: 232730	   lac i q
+012732: 112642	   garg
+012733: 452730	   isz q
+012734: 213242	   lac hexp
+012735: 740001	   cma
+012736: 353237	   tad aexp
+012737: 355346	   tad d1
+012740: 053237	   dac aexp
+012741: 213243	   lac hms
+012742: 745210	   sna ral cll
+012743: 020001	   sys save
+012744: 052747	   dac 1f
+012745: 213240	   lac ams
+012746: 650323	   frdiv; 1: 0
+012747: 000000	
+012750: 741400	   szl
+012751: 020001	   sys save
+012752: 641002	   lacq
+012753: 741100	   spa
+012754: 612760	   jmp 1f
+012755: 253504	   xor rsign
+012756: 053240	   dac ams
+012757: 632730	   jmp i q
+012760: 744020	   rcr
+012761: 253504	   xor rsign
+012762: 053240	   dac ams
+012763: 453237	   isz aexp
+012764: 632730	   jmp i q
+012765: 632730	   jmp i q
+012766: 000000	q:0
+012767: 777777	   -1
+012770: 372766	   tad i q
+012771: 452766	   isz q
+012772: 040010	   dac 8
+012773: 220010	   lac i 8
+012774: 053242	   dac hexp
+012775: 220010	   lac i 8
+012776: 740100	   sma
+012777: 613002	   jmp 1f
+013000: 253521	   xor o377777
+013001: 355346	   tad d1
+013002: 660501	   lrss 1
+013003: 053243	   dac hms
+013004: 213240	   lac ams
+013005: 740100	   sma
+013006: 613011	   jmp 1f
+013007: 253521	   xor o377777
+013010: 355346	   tad d1
+013011: 660501	   lrss 1
+013012: 053240	   dac ams
+013013: 213242	   lac hexp
+013014: 740001	   cma
+013015: 353237	   tad aexp
+013016: 355346	   tad d1
+013017: 740100	   sma
+013020: 613035	   jmp 1f
+013021: 740001	   cma
+013022: 355346	   tad d1
+013023: 053233	   dac tmp
+013024: 213240	   lac ams
+013025: 652000	   lmq
+013026: 213243	   lac hms
+013027: 053240	   dac ams
+013030: 641002	   lacq
+013031: 053243	   dac hms
+013032: 213242	   lac hexp
+013033: 053237	   dac aexp
+013034: 213233	   lac tmp
+013035: 353520	   tad dm18
+013036: 740100	   sma
+013037: 613101	   jmp 3f
+013040: 353523	   tad o660522
+013041: 053043	   dac 1f
+013042: 213243	   lac hms
+013043: 660500	   lrss 0
+013044: 153504	   dzm rsign
+013045: 353240	   tad ams
+013046: 744100	   cll sma
+013047: 613063	   jmp 1f
+013050: 652000	   lmq
+013051: 513511	   and o400000
+013052: 053504	   dac rsign
+013053: 641002	   lacq
+013054: 740001	   cma
+013055: 355346	   tad d1
+013056: 744100	   cll sma
+013057: 613063	   jmp 1f
+013060: 453237	   isz aexp
+013061: 740000	   nop
+013062: 740020	   rar
+013063: 741200	   sna
+013064: 613076	   jmp 1f
+013065: 640466	   norm 18
+013066: 253504	   xor rsign
+013067: 053240	   dac ams
+013070: 641001	   lacs
+013071: 353522	   tad om60
+013072: 740001	   cma
+013073: 353237	   tad aexp
+013074: 053237	   dac aexp
+013075: 632766	   jmp i q
+013076: 153237	   dzm aexp
+013077: 153240	   dzm ams
+013100: 632766	   jmp i q
+013101: 213240	   lac ams
+013102: 744010	   rcl
+013103: 740100	   sma
+013104: 613110	   jmp 1f
+013105: 740001	   cma
+013106: 355346	   tad d1
+013107: 253511	   xor o400000
+013110: 053240	   dac ams
+013111: 632766	   jmp i q
+013112: 000000	q: 0
+013113: 777777	   -1
+013114: 373112	   tad i q
+013115: 040010	   dac 8
+013116: 220010	   lac i 8
+013117: 053237	   dac aexp
+013120: 220010	   lac i 8
+013121: 053240	   dac ams
+013122: 220010	   lac i 8
+013123: 053241	   dac ans
+013124: 453112	   isz q
+013125: 633112	   jmp i q
+013126: 000000	q: 0
+013127: 777777	   -1
+013130: 373126	   tad i q
+013131: 040010	   dac 8
+013132: 213237	   lac aexp
+013133: 060010	   dac i 8
+013134: 213240	   lac ams
+013135: 060010	   dac i 8
+013136: 213241	   lac ans
+013137: 060010	   dac i 8
+013140: 453126	   isz q
+013141: 633126	   jmp i q
+013142: 000000	q: 0
+013143: 213240	   lac ams
+013144: 740200	   sza
+013145: 253511	   xor o400000
+013146: 053240	   dac ams
+013147: 633142	   jmp i q
+013150: 000000	q: 0
+013151: 213237	   lac aexp
+013152: 741300	   spa sna
+013153: 613171	   jmp 1f
+013154: 353520	   tad dm18
+013155: 740100	   sma
+013156: 613174	   jmp 3f
+013157: 740001	   cma
+013160: 353524	   tad o660500
+013161: 053167	   dac 2f
+013162: 213240	   lac ams
+013163: 740100	   sma
+013164: 613167	   jmp 2f
+013165: 253521	   xor o377777
+013166: 355346	   tad d1
+013167: 660500	   lrss 0
+013170: 633150	   jmp i q
+013171: 213240	   lac ams
+013172: 660522	   lrss 18
+013173: 633150	   jmp i q
+013174: 213240	   lac ams
+013175: 513525	   and o400001
+013176: 740100	   sma
+013177: 213521	   lac o377777
+013200: 633150	   jmp i q
+013201: 000000	q: 0
+013202: 053233	   dac tmp
+013203: 153241	   dzm ans
+013204: 740100	   sma
+013205: 613212	   jmp 1f
+013206: 740001	   cma
+013207: 355346	   tad d1
+013210: 741100	   spa
+013211: 750000	   cla
+013212: 740200	   sza
+013213: 613217	   jmp 1f
+013214: 153237	   dzm aexp
+013215: 153240	   dzm ams
+013216: 613226	   jmp 2f
+013217: 650000	   clq
+013220: 640444	   norm 36
+013221: 053240	   dac ams
+013222: 641001	   lacs
+013223: 353527	   tad om56
+013224: 740001	   cma
+013225: 053237	   dac aexp
+013226: 213233	   lac tmp
+013227: 513511	   and o400000
+013230: 253240	   xor ams
+013231: 053240	   dac ams
+013232: 633201	   jmp i q
+013233: 000000	tmp: 0
+013234: 000000	stmp: 0
+013235: 000000	ce10: 0
+013236: 000000	asign: 0
+013237: 000000	aexp: 0
+013240: 000000	ams: 0
+013241: 000000	ans: 0
+013242: 000000	hexp: 0
+013243: 000000	hms: 0
+013244: 000000	hls: 0
+013245: 000000	q: 0
+013246: 213240	   lac ams
+013247: 513511	   and o400000
+013250: 053505	   dac sign
+013251: 213240	   lac ams
+013252: 513521	   and o377777
+013253: 053240	   dac ams
+013254: 113126	   fst; ftmp1
+013255: 015620	
+013256: 112243	   fdv; fpi
+013257: 013530	
+013260: 113150	   fix
+013261: 053234	   dac stmp
+013262: 515346	   and d1
+013263: 741200	   sna
+013264: 613270	   jmp 1f
+013265: 213511	   lac o400000
+013266: 253505	   xor sign
+013267: 053505	   dac sign
+013270: 213234	   lac stmp
+013271: 113201	   flt
+013272: 112132	   fmp; fpi
+013273: 013530	
+013274: 113142	   fng
+013275: 112373	   fad; ftmp1
+013276: 015620	
+013277: 113126	   fst; strm
+013300: 013475	
+013301: 113126	   fst; sres
+013302: 013501	
+013303: 113126	   fst; ftmp2
+013304: 015623	
+013305: 113112	   fld; fp1
+013306: 013506	
+013307: 113126	   fst; sfac
+013310: 013464	
+013311: 777772	   -6
+013312: 053500	   dac scnt
+013313: 113112	   fld; sfac
+013314: 013464	
+013315: 112373	   fad; fp1
+013316: 013506	
+013317: 113126	   fst; ftmp1
+013320: 015620	
+013321: 112373	   fad; fp1
+013322: 013506	
+013323: 113126	   fst; sfac
+013324: 013464	
+013325: 113112	   fld; strm
+013326: 013475	
+013327: 112132	   fmp; ftmp2
+013330: 015623	
+013331: 112132	   fmp; ftmp2
+013332: 015623	
+013333: 112243	   fdv; sfac
+013334: 013464	
+013335: 112243	   fdv; ftmp1
+013336: 015620	
+013337: 113142	   fng
+013340: 113126	   fst; strm
+013341: 013475	
+013342: 112373	   fad; sres
+013343: 013501	
+013344: 113126	   fst; sres
+013345: 013501	
+013346: 453500	   isz scnt
+013347: 613313	   jmp 1b
+013350: 213240	   lac ams
+013351: 253505	   xor sign
+013352: 053240	   dac ams
+013353: 633245	   jmp i q
+013354: 000000	q: 0
+013355: 213237	   lac aexp
+013356: 355346	   tad d1
+013357: 660600	   llss 0
+013360: 740020	   rar
+013361: 053237	   dac aexp
+013362: 213241	   lac ans
+013363: 652000	   lmq
+013364: 213240	   lac ams
+013365: 741100	   spa
+013366: 020001	   sys save
+013367: 053407	   dac 1f
+013370: 740400	   snl
+013371: 613376	   jmp 5f
+013372: 640601	   lls 1
+013373: 053240	   dac ams
+013374: 641002	   lacq
+013375: 053241	   dac ans
+013376: 213407	   lac 1f
+013377: 741200	   sna
+013400: 633354	   jmp q i
+013401: 744400	   snl cll
+013402: 253513	   xor o200000
+013403: 253511	   xor o400000
+013404: 053407	   dac 1f
+013405: 213240	   lac ams	"[a centered dot drawn after ams - scan markup]
+013406: 650323	   frdiv; 1:..
+013407: 010000	
+013410: 741400	   szl
+013411: 650000	   clq
+013412: 641002	   lacq
+013413: 353407	   tad 1b
+013414: 740020	   rar
+013415: 744000	   cll
+013416: 053421	   dac 2f
+013417: 213240	   lac ams
+013420: 650323	   frdiv; 2:..
+013421: 010000	
+013422: 741400	   szl
+013423: 650000	   clq
+013424: 641002	   lacq
+013425: 353421	   tad 2b
+013426: 740020	   rar
+013427: 053436	   dac 3f
+013430: 053454	   dac 4f
+013431: 213241	   lac ans
+013432: 652000	   lmq
+013433: 213240	   lac ams
+013434: 744000	   cll
+013435: 640323	   div; 3:..
+013436: 010000	
+013437: 741400	   szl
+013440: 651000	   clq ecla
+013441: 053407	   dac 1b
+013442: 641002	   lacq
+013443: 353436	   tad 3b
+013444: 650501	   clq lrs 1
+013445: 744000	   cll
+013446: 640501	   lrs 1
+013447: 053240	   dac ams
+013450: 641002	   lacq
+013451: 053421	   dac 2b
+013452: 213407	   lac 1b
+013453: 650323	   frdiv; 4:..
+013454: 010000	
+013455: 741400	   szl
+013456: 020001	   sys save
+013457: 641002	   lacq
+013460: 640502	   lrs 2
+013461: 353421	   tad 2b
+013462: 053241	   dac ans
+013463: 633354	   jmp q i
+013464: 000000	sfac: 0;0;0
+013465: 000000	
+013466: 000000	
+013467: 000000	ftmp1: 0;0;0
+013470: 000000	
+013471: 000000	
+013472: 000000	ftmp2: 0;0;0
+013473: 000000	
+013474: 000000	
+013475: 000000	strm: 0;0;0
+013476: 000000	
+013477: 000000	
+013500: 000000	scnt: 0
+013501: 000000	sres: 0;0;0
+013502: 000000	
+013503: 000000	
+013504: 000000	rsign: 0
+013505: 000000	sign: 0
+013506: 000001	fp1: 1;0200000;0
+013507: 200000	
+013510: 000000	
+013511: 400000	o400000: 0400000
+013512: 640500	o640500: 0640500
+013513: 200000	o200000: 0200000
+013514: 000042	d34: 34
+013515: 777743	o777743: 0777743
+013516: 000002	o2: 02
+013517: 377777	o377777: 0377777
+013520: 777756	dm18: -18
+013521: 377777	o377777: 0377777
+013522: 777720	om60: -060
+013523: 660522	o660522: 0660522
+013524: 660500	o660500: 0660500
+013525: 400001	o400001: 0400001
+013526: 777777	dm1: -1
+013527: 777722	om56: -056
+013530: 000002	fpi: 2;0311037; 0552421
+013531: 311037	
+013532: 552421	
+013533: 000001	fpid2: 1; 0311037;0552421
+013534: 311037	
+013535: 552421	
+013536: 000000	dsplanet: 0		" display planet center
+013537: 354066		tad points	" add points address to ac (planet index)
+013540: 055446		dac 9f+t
+013541: 235446		lac i 9f+t
+013542: 060017		dac i clistp	" set planet brightness
+013543: 215341		lac o246256
+013544: 060017		dac i clistp
+013545: 215342		lac o253052
+013546: 060017		dac i clistp
+013547: 215343		lac o246036
+013550: 060017		dac i clistp
+013551: 633536		jmp dsplanet i
+013552: 000000	dispname: 0		" display planet name
+013553: 353637		tad names	" add names address to ac (planet index)
+013554: 055446		dac 9f+t
+013555: 235446		lac i 9f+t
+013556: 353526		tad dm1
+013557: 040010		dac 8
+013560: 775637		law namedsp-1
+013561: 040011		dac 9
+013562: 777766		-10
+013563: 055446		dac 9f+t
+013564: 220010		lac i 8
+013565: 741200		sna
+013566: 613605		jmp 2f
+013567: 055447		dac 9f+t+1
+013570: 660511		lrss 9
+013571: 060011		dac i 9
+013572: 455446		isz 9f+t
+013573: 741000		skp
+013574: 633552		jmp i dispname
+013575: 215447		lac 9f+t+1
+013576: 515344		and o177
+013577: 741200		sna
+013600: 613605		jmp 2f
+013601: 060011		dac i 9
+013602: 455446		isz 9f+t
+013603: 613564		jmp 1b
+013604: 633552		jmp i dispname
+013605: 160011		dzm i 9
+013606: 455446		isz 9f+t
+013607: 613605		jmp 2b
+013610: 633552		jmp i dispname
+013611: 000000	dspsca: 0		" display scale
+013612: 215426		lac scale	" AC = scale
+013613: 740100		sma
+013614: 613623		jmp 1f		" if (scale < 0) {
+013615: 215364		lac o55 "-
+013616: 055654		dac dssca	" dssca[0] = '-'
+013617: 777777		-1
+013620: 355426		tad scale
+013621: 740001		cma		" AC = -AC
+013622: 613626		jmp 2f
+013623: 215365		lac o53 "+
+013624: 055654		dac dssca	" dssca[0] = '+'
+013625: 215426		lac scale
+013626: 744000		cll; idiv; 10
+013627: 653323	
+013630: 000012	
+013631: 355363		tad o60
+013632: 055656		dac dssca+2	" dssca[2] = (AC % 10) + '0'
+013633: 641002		lacq
+013634: 355363		tad o60
+013635: 055655		dac dssca+1	" dssca[1] = (AC / 10) + '0'
+013636: 633611		jmp i dspsca
+013637: 013640	names: .+1
+013640: 013700	sun
+013641: 013702	earth
+013642: 013705	ariel
+013643: 013710	callisto
+013644: 013715	moon
+013645: 013720	deimos
+013646: 013724	dione
+013647: 013727	enceladus
+013650: 013734	europa
+013651: 013740	ganymede
+013652: 013745	hyperion
+013653: 013752	iapetus
+013654: 013756	io
+013655: 013760	jupiter
+013656: 013764	mars
+013657: 013767	mercury
+013660: 013773	mimas
+013661: 013776	miranda
+013662: 014002	neptune
+013663: 014006	nereid
+013664: 014012	oberon
+013665: 014016	phobos
+013666: 014022	phoebe
+013667: 014026	pluto
+013670: 014031	rhea
+013671: 014034	saturn
+013672: 014040	tethys
+013673: 014044	titan
+013674: 014047	triton
+013675: 014053	umbriel
+013676: 014057	uranus
+013677: 014063	venus
+013700: 163165	sun: <su>;<n
+013701: 156000	
+013702: 145141	earth: <ea>;<rt>;<h
+013703: 162164	
+013704: 150000	
+013705: 141162	ariel: <ar>;<ie>; <l
+013706: 151145	
+013707: 154000	
+013710: 143141	callisto: <ca>;<ll>;<is>;<to>;0
+013711: 154154	
+013712: 151163	
+013713: 164157	
+013714: 000000	
+013715: 155157	moon: <mo>;<on>;0
+013716: 157156	
+013717: 000000	
+013720: 144145	deimos: <de>;<im>;<os>;0
+013721: 151155	
+013722: 157163	
+013723: 000000	
+013724: 144151	dione: <di>;<on>;<e
+013725: 157156	
+013726: 145000	
+013727: 145156	enceladus: <en>;<ce>;<la>;<du>;<s
+013730: 143145	
+013731: 154141	
+013732: 144165	
+013733: 163000	
+013734: 145165	europa: <eu>;<ro>;<pa>;0
+013735: 162157	
+013736: 160141	
+013737: 000000	
+013740: 147141	ganymede: <ga>;<ny>;<me>;<de>;0
+013741: 156171	
+013742: 155145	
+013743: 144145	
+013744: 000000	
+013745: 150171	hyperion: <hy>;<pe>;<ri>;<on>;0
+013746: 160145	
+013747: 162151	
+013750: 157156	
+013751: 000000	
+013752: 151141	iapetus: <ia>;<pe>;<tu>;<s
+013753: 160145	
+013754: 164165	
+013755: 163000	
+013756: 151157	io: <io>;0
+013757: 000000	
+013760: 152165	jupiter: <ju>;<pi>;<te>;<r
+013761: 160151	
+013762: 164145	
+013763: 162000	
+013764: 155141	mars: <ma>;<rs>;0
+013765: 162163	
+013766: 000000	
+013767: 155145	mercury: <me>;<cu>;<ry>;0
+013770: 143165	
+013771: 162171	
+013772: 000000	
+013773: 155151	mimas: <mi>;<ma>;<s
+013774: 155141	
+013775: 163000	
+013776: 155151	miranda: <mi>;<ra>;<nd>;<a
+013777: 162141	
+014000: 156144	
+014001: 141000	
+014002: 156145	neptune: <ne>;<pt>;<un>;<e
+014003: 160164	
+014004: 165156	
+014005: 145000	
+014006: 156145	nereid: <ne>;<re>;<id>;0
+014007: 162145	
+014010: 151144	
+014011: 000000	
+014012: 157142	oberon: <ob>;<er>;<on>;0
+014013: 145162	
+014014: 157156	
+014015: 000000	
+014016: 160150	phobos: <ph>;<ob>;<os>;0
+014017: 157142	
+014020: 157163	
+014021: 000000	
+014022: 160150	phoebe: <ph>;<oe>;<be>;0
+014023: 157145	
+014024: 142145	
+014025: 000000	
+014026: 160154	pluto: <pl>;<ut>;<o
+014027: 165164	
+014030: 157000	
+014031: 162150	rhea: <rh>;<ea>;0
+014032: 145141	
+014033: 000000	
+014034: 163141	saturn: <sa>;<tu>;<rn>;0
+014035: 164165	
+014036: 162156	
+014037: 000000	
+014040: 164145	tethys: <te>;<th>;<ys>;0
+014041: 164150	
+014042: 171163	
+014043: 000000	
+014044: 164151	titan: <ti>;<ta>;<n
+014045: 164141	
+014046: 156000	
+014047: 164162	triton: <tr>;<it>;<on>;0
+014050: 151164	
+014051: 157156	
+014052: 000000	
+014053: 165155	umbriel: <um>;<br>;<ie>;<l
+014054: 142162	
+014055: 151145	
+014056: 154000	
+014057: 165162	uranus: <ur>;<an>;<us>;0
+014060: 141156	
+014061: 165163	
+014062: 000000	
+014063: 166145	venus: <ve>;<nu>;<s
+014064: 156165	
+014065: 163000	
+014066: 014067	points: .+1		" planet center point brightness
+014067: 040007	br3
+014070: 040006	br2
+014071: 040004	br0
+014072: 040006	br2
+014073: 040005	br1
+014074: 040004	br0
+014075: 040005	br1
+014076: 040004	br0
+014077: 040005	br1
+014100: 040006	br2
+014101: 040004	br0
+014102: 040005	br1
+014103: 040005	br1
+014104: 040007	br3
+014105: 040006	br2
+014106: 040005	br1
+014107: 040004	br0
+014110: 040004	br0
+014111: 040007	br3
+014112: 040004	br0
+014113: 040005	br1
+014114: 040004	br0
+014115: 040004	br0
+014116: 040005	br1
+014117: 040005	br1
+014120: 040007	br3
+014121: 040005	br1
+014122: 040006	br2
+014123: 040005	br1
+014124: 040004	br0
+014125: 040007	br3
+014126: 040006	br2
+014127: 014130	fppar:  .+1
+014130: 000000	0;3;6;9;12;15;18;21
+014131: 000003	
+014132: 000006	
+014133: 000011	
+014134: 000014	
+014135: 000017	
+014136: 000022	
+014137: 000025	
+014140: 000030	24;27;30;33;36;39;42;45
+014141: 000033	
+014142: 000036	
+014143: 000041	
+014144: 000044	
+014145: 000047	
+014146: 000052	
+014147: 000055	
+014150: 000060	48;51;54;57;60;63;66;69
+014151: 000063	
+014152: 000066	
+014153: 000071	
+014154: 000074	
+014155: 000077	
+014156: 000102	
+014157: 000105	
+014160: 000110	72;75;78;81;84;87;90;93
+014161: 000113	
+014162: 000116	
+014163: 000121	
+014164: 000124	
+014165: 000127	
+014166: 000132	
+014167: 000135	
+014170: 014171	ppar: .+1		" planet orbits (indices)
+014171: 000000	0;0;036;015;01;016;031;031
+014172: 000000	
+014173: 000036	
+014174: 000015	
+014175: 000001	
+014176: 000016	
+014177: 000031	
+014200: 000031	
+014201: 000015	015;015;031;031;015;0;0;0
+014202: 000015	
+014203: 000031	
+014204: 000031	
+014205: 000015	
+014206: 000000	
+014207: 000000	
+014210: 000000	
+014211: 000031	031;036;0;022;036;016;031;0
+014212: 000036	
+014213: 000000	
+014214: 000022	
+014215: 000036	
+014216: 000016	
+014217: 000031	
+014220: 000000	
+014221: 000031	031;0;031;031;022;036;0;0
+014222: 000000	
+014223: 000031	
+014224: 000031	
+014225: 000022	
+014226: 000036	
+014227: 000000	
+014230: 000000	
+014231: 014232	prsq: .+1		" planet radius squared relative to earth (radius 1)
+014232: 000016	016;0272245;075341
+014233: 272245	
+014234: 075341	
+014235: 000001	1;0200000;0
+014236: 200000	
+014237: 000000	
+014240: 777771	-07;0244122;0506362
+014241: 244122	
+014242: 506362	
+014243: 777776	-02;0251477;0620663
+014244: 251477	
+014245: 620663	
+014246: 777775	-03;0230761;0127762
+014247: 230761	
+014250: 127762	
+014251: 777753	-025;0320300;054474
+014252: 320300	
+014253: 054474	
+014254: 777772	-06;0324134;0124211
+014255: 324134	
+014256: 124211	
+014257: 777770	-010;0335416;0541570
+014260: 335416	
+014261: 541570	
+014262: 777774	-04;0371372;0
+014263: 371372	
+014264: 000000	
+014265: 777772	-06;0247430;0
+014266: 247430	
+014267: 000000	
+014270: 777767	-011;0311150;0
+014271: 311150	
+014272: 000000	
+014273: 777773	-05;0302622;0
+014274: 302622	
+014275: 000000	
+014276: 777776	-02;0256475;0
+014277: 256475	
+014300: 000000	
+014301: 000007	07;0376733;0
+014302: 376733	
+014303: 000000	
+014304: 777777	-01;0221530;0
+014305: 221530	
+014306: 000000	
+014307: 777776	-02;0235142;0
+014310: 235142	
+014311: 000000	
+014312: 777770	-010;0217266;0
+014313: 217266	
+014314: 000000	
+014315: 777767	-011;0274361;0
+014316: 274361	
+014317: 000000	
+014320: 000004	04;0365471;0
+014321: 365471	
+014322: 000000	
+014323: 777766	-012;0227176;0
+014324: 227176	
+014325: 000000	
+014326: 777772	-06;0342454;0
+014327: 342454	
+014330: 000000	
+014331: 777755	-023;0326340;0
+014332: 326340	
+014333: 000000	
+014334: 777765	-013;0326265;0
+014335: 326265	
+014336: 000000	
+014337: 777776	-02;0323774;0
+014340: 323774	
+014341: 000000	
+014342: 777773	-05;0255140;0
+014343: 255140	
+014344: 000000	
+014345: 000007	07;0263573;0
+014346: 263573	
+014347: 000000	
+014350: 777772	-06;0223174;0
+014351: 223174	
+014352: 000000	
+014353: 777776	-02;0251477;0
+014354: 251477	
+014355: 000000	
+014356: 777776	-02;0235142;0
+014357: 235142	
+014360: 000000	
+014361: 777773	-05;0223060;0
+014362: 223060	
+014363: 000000	
+014364: 000005	05;0206115;0
+014365: 206115	
+014366: 000000	
+014367: 000000	0;0362406;0
+014370: 362406	
+014371: 000000	
+014372: 014373	accl: .+1		" mass of each planet times gravitational constant
+014373: 000000	0;0204365;0
+014374: 204365	
+014375: 000000	
+014376: 777755	-023;0320324;0
+014377: 320324	
+014400: 000000	
+014401: 777742	-036;0227207;0
+014402: 227207	
+014403: 000000	
+014404: 777761	-017;0340500;0
+014405: 340500	
+014406: 000000	
+014407: 777750	-030;0210041;0
+014410: 210041	
+014411: 000000	
+014412: 777715	-063;0341666;0
+014413: 341666	
+014414: 000000	
+014415: 777744	-034;0235122;0
+014416: 235122	
+014417: 000000	
+014420: 777741	-037;0247531;0
+014421: 247531	
+014422: 000000	
+014423: 777747	-031;0310316;0
+014424: 310316	
+014425: 000000	
+014426: 777751	-027;0334427;0
+014427: 334427	
+014430: 000000	
+014431: 777737	-041;0315203;0
+014432: 315203	
+014433: 000000	
+014434: 777745	-033;0303403;0
+014435: 303403	
+014436: 000000	
+014437: 777750	-030;0245752;0
+014440: 245752	
+014441: 000000	
+014442: 777761	-017;0201414;0
+014443: 201414	
+014444: 000000	
+014445: 777752	-026;0263753;0
+014446: 263753	
+014447: 000000	
+014450: 777752	-026;0205241;0
+014451: 205241	
+014452: 000000	
+014453: 777740	-040;0256464;0
+014454: 256464	
+014455: 000000	
+014456: 777737	-041;0272051;0
+014457: 272051	
+014460: 000000	
+014461: 777761	-017;0340566;0
+014462: 340566	
+014463: 000000	
+014464: 777735	-043;0275073;0
+014465: 275073	
+014466: 000000	
+014467: 777744	-034;0255345;0
+014470: 255345	
+014471: 000000	
+014472: 777720	-060;0341650;0
+014473: 341650	
+014474: 000000	
+014475: 777734	-044;0341552;0
+014476: 341552	
+014477: 000000	
+014500: 777760	-020;0307762;0
+014501: 307762	
+014502: 000000	
+014503: 777745	-033;0243712;0
+014504: 243712	
+014505: 000000	
+014506: 777764	-014;0233053;0
+014507: 233053	
+014510: 000000	
+014511: 777743	-035;0265543;0
+014512: 265543	
+014513: 000000	
+014514: 777751	-027;0340500;0
+014515: 340500	
+014516: 000000	
+014517: 777751	-027;0210344;0
+014520: 210344	
+014521: 000000	
+014522: 777741	-037;0210777;0
+014523: 210777	
+014524: 000000	
+014525: 777761	-017;0275653;0
+014526: 275653	
+014527: 000000	
+014530: 777755	-023;0252667;0
+014531: 252667	
+014532: 000000	
+014533: 014534	px: .+1			" planet x position relative to orbit (unit=earth radius)
+014534: 000000	0;000000;0
+014535: 000000	
+014536: 000000	
+014537: 000015	015;0620356;0
+014540: 620356	
+014541: 000000	
+014542: 000005	005;0360005;0
+014543: 360005	
+014544: 000000	
+014545: 000010	010;0666214;0
+014546: 666214	
+014547: 000000	
+014550: 000005	005;0704053;0
+014551: 704053	
+014552: 000000	
+014553: 000002	002;0347600;0
+014554: 347600	
+014555: 000000	
+014556: 000005	005;0310506;0
+014557: 310506	
+014560: 000000	
+014561: 000006	006;0220622;0
+014562: 220622	
+014563: 000000	
+014564: 000007	007;0310473;0
+014565: 310473	
+014566: 000000	
+014567: 000004	004;0370065;0
+014570: 370065	
+014571: 000000	
+014572: 000006	006;0304101;0
+014573: 304101	
+014574: 000000	
+014575: 000011	011;0676631;0
+014576: 676631	
+014577: 000000	
+014600: 000006	006;0653020;0
+014601: 653020	
+014602: 000000	
+014603: 000020	020;0317202;0
+014604: 317202	
+014605: 000000	
+014606: 000017	017;0644356;0
+014607: 644356	
+014610: 000000	
+014611: 000013	013;0206414;0
+014612: 206414	
+014613: 000000	
+014614: 000005	005;0245346;0
+014615: 245346	
+014616: 000000	
+014617: 000004	004;0222264;0
+014620: 222264	
+014621: 000000	
+014622: 000023	023;0261234;0
+014623: 261234	
+014624: 000000	
+014625: 000001	001;0372225;0
+014626: 372225	
+014627: 000000	
+014630: 000007	007;0646102;0
+014631: 646102	
+014632: 000000	
+014633: 000001	001;0212446;0
+014634: 212446	
+014635: 000000	
+014636: 000013	013;0773152;0
+014637: 773152	
+014640: 000000	
+014641: 000024	024;0274557;0
+014642: 274557	
+014643: 000000	
+014644: 000004	004;0227474;0
+014645: 227474	
+014646: 000000	
+014647: 000020	020;0263122;0
+014650: 263122	
+014651: 000000	
+014652: 000004	004;0333254;0
+014653: 333254	
+014654: 000000	
+014655: 000010	010;0216672;0
+014656: 216672	
+014657: 000000	
+014660: 000006	006;0231142;0
+014661: 231142	
+014662: 000000	
+014663: 000006	006;0212701;0
+014664: 212701	
+014665: 000000	
+014666: 000023	023;0650051;0
+014667: 650051	
+014670: 000000	
+014671: 000016	016;0233751;0
+014672: 233751	
+014673: 000000	
+014674: 014675	py: .+1			" planet y position relative to orbit (unit=earth radius)
+014675: 000000	000;0000000;0
+014676: 000000	
+014677: 000000	
+014700: 000017	017;0664054;0
+014701: 664054	
+014702: 000000	
+014703: 000002	002;0662035;0
+014704: 662035	
+014705: 000000	
+014706: 000010	010;0350757;0
+014707: 350757	
+014710: 000000	
+014711: 000006	006;0334771;0
+014712: 334771	
+014713: 000000	
+014714: 000000	000;0267000;0
+014715: 267000	
+014716: 000000	
+014717: 000006	006;0726770;0
+014720: 726770	
+014721: 000000	
+014722: 000004	004;0225752;0
+014723: 225752	
+014724: 000000	
+014725: 000006	006;0201346;0
+014726: 201346	
+014727: 000000	
+014730: 000010	010;0247536;0
+014731: 247536	
+014732: 000000	
+014733: 000010	010;0343277;0
+014734: 343277	
+014735: 000000	
+014736: 000011	011;0314411;0
+014737: 314411	
+014740: 000000	
+014741: 000006	006;0712237;0
+014742: 712237	
+014743: 000000	
+014744: 000021	021;0334656;0
+014745: 334656	
+014746: 000000	
+014747: 000017	017;0342324;0
+014750: 342324	
+014751: 000000	
+014752: 000016	016;0615151;0
+014753: 615151	
+014754: 000000	
+014755: 000005	005;0644257;0
+014756: 644257	
+014757: 000000	
+014760: 000005	005;0622456;0
+014761: 622456	
+014762: 000000	
+014763: 000024	024;0224063;0
+014764: 224063	
+014765: 000000	
+014766: 000012	012;0331314;0
+014767: 331314	
+014770: 000000	
+014771: 000006	006;0640034;0
+014772: 640034	
+014773: 000000	
+014774: 000001	001;0200024;0
+014775: 200024	
+014776: 000000	
+014777: 000011	011;0243161;0
+015000: 243161	
+015001: 000000	
+015002: 000023	023;0772355;0
+015003: 772355	
+015004: 000000	
+015005: 000007	007;0644432;0
+015006: 644432	
+015007: 000000	
+015010: 000022	022;0726324;0
+015011: 726324	
+015012: 000000	
+015013: 000006	006;0260740;0
+015014: 260740	
+015015: 000000	
+015016: 000010	010;0600213;0
+015017: 600213	
+015020: 000000	
+015021: 000006	006;0237476;0
+015022: 237476	
+015023: 000000	
+015024: 000005	005;0674734;0
+015025: 674734	
+015026: 000000	
+015027: 000023	023;0616334;0
+015030: 616334	
+015031: 000000	
+015032: 000016	016;0327155;0
+015033: 327155	
+015034: 000000	
+015035: 015036	pw: .+1
+015176: 015177	pww: .+1
+015177: 000000	0000;0000000;0000000
+015200: 000000	
+015201: 000000	
+015202: 777724	-054;0663265;0376074
+015203: 663265	
+015204: 376074	
+015205: 777742	-036;0743326;0460356
+015206: 743326	
+015207: 460356	
+015210: 777735	-043;0647730;0444215
+015211: 647730	
+015212: 444215	
+015213: 777733	-045;0767246;0341205
+015214: 767246	
+015215: 341205	
+015216: 777744	-034;0745027;0221674
+015217: 745027	
+015220: 221674	
+015221: 777742	-036;0702670;0530661
+015222: 702670	
+015223: 530661	
+015224: 777744	-034;0702340;0273047
+015225: 702340	
+015226: 273047	
+015227: 777741	-037;0747771;0100452
+015230: 747771	
+015231: 100452	
+015232: 777737	-041;0743411;0732756
+015233: 743411	
+015234: 732756	
+015235: 777734	-044;0716603;0200021
+015236: 716603	
+015237: 200021	
+015240: 777730	-050;0755641;0517072
+015241: 755641	
+015242: 517072	
+015243: 777743	-035;0751602;0332677
+015244: 751602	
+015245: 332677	
+015246: 777706	-072;0631066;0300145
+015247: 631066	
+015250: 300145	
+015251: 777722	-056;0712656;0015171
+015252: 712656	
+015253: 015171	
+015254: 777730	-050;0701167;0507203
+015255: 701167	
+015256: 507203	
+015257: 777745	-033;0715124;0202507
+015260: 715124	
+015261: 202507	
+015262: 777744	-034;0665024;0365605
+015263: 665024	
+015264: 365605	
+015265: 777705	-073;0730064;0776551
+015266: 730064	
+015267: 776551	
+015270: 777724	-054;0667362;0431776
+015271: 667362	
+015272: 431776	
+015273: 777735	-043;0775760;0312631
+015274: 775760	
+015275: 312631	
+015276: 777750	-030;0740613;0034530
+015277: 740613	
+015300: 034530	
+015301: 777723	-055;0635657;0370276
+015302: 635657	
+015303: 370276	
+015304: 777704	-074;0677234;0315321
+015305: 677234	
+015306: 315321	
+015307: 777741	-037;0617102;0655555
+015310: 617102	
+015311: 655555	
+015312: 777712	-066;0723370;0773672
+015313: 723370	
+015314: 773672	
+015315: 777743	-035;0714526;0724272
+015316: 714526	
+015317: 724272	
+015320: 777735	-043;0667633;0402706
+015321: 667633	
+015322: 402706	
+015323: 777740	-040;0636053;0440472
+015324: 636053	
+015325: 440472	
+015326: 777741	-037;0650025;0224325
+015327: 650025	
+015330: 224325	
+015331: 777707	-071;0717663;0701773
+015332: 717663	
+015333: 701773	
+015334: 777726	-052;0754612;0304722
+015335: 754612	
+015336: 304722	
+015337: 000012	d10: 10
+015340: 000003	d3: 3
+015341: 246256	o246256: 0246256		" incr n=1 dir=1 (NE), n=2 dir=6 (W)
+015342: 253052	o253052: 0253052		" incr n=2 dir=4 (S), n=2 dir=2 (E)
+015343: 246036	o246036: 0246036		" incr n=1 dir=0 (N), n=1 dir=6 (W)
+015344: 000177	o177: 0177			" 7-bit mask (127)
+015345: 000040	nplan: 32			" number of planets
+015346: 000001	d1: 1
+015347: 000024	d20: 20
+015350: 777777	dm1: -1
+015351: 141577	o141577: 0141577		" dsetx 895 (view right)
+015352: 161577	o161577: 0161577		" dsetx (delay) 895 (view right)
+015353: 164372	o164372: 0164372		" dsety (delay) 250 (view bottom)
+015354: 000114	o114: 0114			" ascii L
+015355: 020714	o20714: 020714			" ascii "CL"
+015356: 000577	d383: 383			" 895 (view right) - 512 (scope width / 2)
+015357: 776400	dm768: -768			" 127 (view left) - 895 (view right)
+015360: 145777	o145777: 0145777		" dsety 1023 (view top)
+015361: 165777	o165777: 0165777		" dsety (delay) 1023 (view top)
+015362: 000007	o7: 7
+015363: 000060	o60: 060
+015364: 000055	o55: 055
+015365: 000053	o53: 053
+015366: 000041	o41: 041
+015367: 220000	o220000: 0220000		" short vec vis
+015370: 000620	d400: 400
+015371: 777754	dm20: -20
+015372: 040004	o40004: 040004
+015373: 000020	fardst: 020;0200000; 0		" fardst = 32768
+015374: 200000	
+015375: 000000	
+015376: 000003	f2pi: 03;0311037;552421		" 2 * pi, missing octal prefix
+015377: 311037	
+015400: 066745	
+015401: 777777	pid10: -01;0240662;756647	" pi / 10, missing octal prefix
+015402: 240662	
+015403: 705647	
+015404: 000002	thrs: 02;0200000;0		" threshold = 2.0
+015405: 200000	
+015406: 000000	
+015407: 000011	f400: 011;0310000;0
+015410: 310000	
+015411: 000000	
+015412: 777750	crash: -028;0200000;0		" crash ~ 0
+015413: 200000	
+015414: 000000	
+015415: 000001	stheta: 01;0200000;0
+015416: 200000	
+015417: 000000	
+015420: 000000	ctheta: 0;0;0
+015421: 000000	
+015422: 000000	
+015423: 000000	fpzero: 0;0;0
+015424: 000000	
+015425: 000000	
+015426: 000000	scale: 0
+015427: 000006	vscale: 6
+015430: 777777	ascale: -1			" loaded as a float = -1;0777773;0253436 ~ -0.5
+015431: 777773	sdphi: -05;0253436;0700177	" sin(1.2 deg)
+015432: 253436	
+015433: 700177	
+015434: 000000	cdphi: 000;0377743;0201725	" cos(1.2 deg)
+015435: 377743	
+015436: 201725	
+015437: 400000	dhalt: 0400000
+015440: 000001	fpone: 01;0200000;0
+015441: 200000	
+015442: 000000	
+015631: 075057		075057 "scale 1 intens 3 blink on lp 0 sym 0
+015632: 141440		dsetx 800
+015633: 164024		dsety 20
+015634: 000000		0
+015635: 060004		060004 "intens 0 blink off
+015636: 140000		dsetx 0
+015637: 164024		dsety 20
+015652: 140620		dsetx 400
+015653: 164024		dsety 20
+015657: 040040		040040 "scale 0
+015660: 140177		dsetx 127
+015661: 164372		dsety 250
+015662: 121400		vecx 768
+015663: 141577		dsetx 895
+015664: 164377		dsety 255
+015665: 125400		vecy 768
+015666: 141577		dsetx 895
+015667: 165777		dsety 1023
+015670: 123400		vecx m 768
+015671: 140177		dsetx 127
+015672: 165777		dsety 1023
+015673: 127400		vecy m 768
+015674: 140177		dsetx 127
+015675: 164377		dsety 255
+015676: 121400		vecx 768
+015677: 140777		dsetx 511
+015700: 164377		dsety 255
+015701: 125377		vecy 767
+015702: 140177		dsetx 127
+015703: 165177		dsety 639   "[--- - scan markup]
+015704: 121377		vecx 767    "[an arrow starts between vecx and dspl, it points to the right - scan markup]
+015705: 400000		0400000

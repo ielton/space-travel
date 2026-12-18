@@ -1,0 +1,113 @@
+# Space Travel (1969)
+
+In 1969 Ken Thompson wrote a game at Bell Labs: you fly a ship through the
+solar system, under the gravity of the sun, the planets and their moons, and
+try to land on them. To run it he found a little-used DEC PDP-7 with a
+Graphic-II vector display. That machine is where he went on to write Unix.
+
+This is his original program, translated to C instruction by instruction, so
+that it runs on any computer today: in a terminal (Linux, macOS, BSD, any
+Unix, on x86, ARM or anything else with a C compiler) or in a web browser.
+
+**Play it in your browser:** https://techkernel.net/space-travel/
+
+## Build and play
+
+You need a C compiler and `make`:
+
+    make
+    ./space-travel
+
+| Key                 | Pushbutton | What it does                  |
+|---------------------|------------|-------------------------------|
+| up / down, `w` `s`  | 3 / 2      | thrust (up / down the screen) |
+| left / right, `a` `d` | 5 / 4    | turn                          |
+| `+` / `-`           | 7 / 6      | zoom in / out                 |
+| `n`                 | 1          | new game                      |
+| `0` to `7`          | 0 to 7     | the pushbuttons themselves    |
+| `f`                 |            | speed 1x, 2x, 4x, 8x          |
+| `q`                 | 0          | quit                          |
+
+You start landed on Earth, which is above you: hold down to take off. The
+name at the bottom is the body whose gravity pulls you hardest, the number
+is the zoom, `L` means landed and `CL` a crash landing.
+
+The terminal draws the screen with Braille characters (2 x 4 dots each), so
+it needs a terminal and font with Unicode Braille, which almost all have. A
+bigger window gives a sharper picture.
+
+The game runs at the PDP-7's own speed, about five pictures a second, worked
+out from the machine cycles it executes (1.75 microseconds each).
+
+## How faithful is it?
+
+The PDP-7 had 18-bit words and no floating-point hardware. Space Travel
+carries its own floating-point routines (`fop.s`): numbers of three 18-bit
+words, added, multiplied, divided and square-rooted bit by bit. The C code
+does the same, with the same registers (AC, MQ, Link) and the same
+instructions, so it computes exactly what the PDP-7 computed, down to the
+last bit, and the ship flies exactly the same paths.
+
+Each statement in `src/st.c` and `src/fop.c` carries the original
+instruction it translates as a comment. The original files are in
+[`original/`](original/).
+
+It is checked, not just believed. `make test` runs the original machine code
+on a simulated PDP-7 (`verify/pdp7run.c`) and the C code side by side, with
+the same pushbuttons pressed, and compares the game's variables and every
+word of the display list after each pass of the main loop: more than 35,000
+passes, flying near the Earth, the moon, Mars, Jupiter, Saturn and their
+moons, zooming in and out, landing and crashing. They are identical.
+
+What is not original:
+
+- The display. The Graphic-II hardware is gone; `src/g2.c` interprets the
+  same display list (points, vectors, scale, intensity, blinking) and hands
+  the lines to the terminal or the browser. The letters are drawn with a dot
+  font of our own, in place of the display's character generator.
+- The system calls. The game asked the PDP-7 Unix for the pushbuttons'
+  address and for the time; here the pushbuttons come from the keyboard.
+- Two routines of `fop.s` that the game never calls (`sin` and `sfad`) are
+  not translated.
+
+## The web version
+
+`src/web.c` exports the same game to WebAssembly; `web/space-travel.js`
+draws it on a canvas. Build it with a clang that has the wasm32 target and
+`wasm-ld` (or `zig cc`):
+
+    make web
+
+`node verify/webcheck.mjs 3000 verify/data/btn_travel.txt` and
+`verify/webcheck` print the same frames from the web and native builds.
+
+## Files
+
+    src/st.c         the game (st1.s to st5.s)
+    src/fop.c        the floating-point routines (fop.s)
+    src/pdp7.c, .h   the PDP-7 registers, instructions and the EAE unit
+    src/tables.c     the program's data: planets, orbits, names, constants
+    src/g2.c         the Graphic-II display list interpreter
+    src/term.c       the terminal version
+    src/web.c        the WebAssembly interface
+    web/             the browser version
+    verify/          the PDP-7 simulator and the comparison tests
+    original/        the 1969 assembly files
+
+## Credits
+
+- Space Travel: Ken Thompson, Bell Labs, 1969 (with Dennis Ritchie, who
+  helped him rewrite it for the PDP-7).
+- The listings: scanned by Norman Wilson; kept by The Unix Heritage Society
+  (https://www.tuhs.org).
+- Typed in and assembled by the pdp7-unix project (Warren Toomey and team,
+  https://github.com/DoctorWkt/pdp7-unix), whose `as7` assembler built the
+  machine code used by the tests.
+- The PDP-7 EAE behavior follows the SIMH simulator (Robert M Supnik).
+
+## License
+
+GNU General Public License v3.0 or later, the license of the pdp7-unix
+project (see `LICENSE`). The original source files are historical documents
+published by that project; the rights to the 1969 code belong to its owners.
+Use it, change it, learn from it.
