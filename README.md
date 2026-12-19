@@ -127,6 +127,16 @@ draws it on a canvas. Build it with a clang that has the wasm32 target and
     verify/          the PDP-7 simulator and the comparison tests
     original/        the 1969 assembly files
 
+## Why this exists
+
+This translation was made by Tech Kernel for *The Unix Saga*, a documentary
+series on the history of Unix. Part 1 tells how a $75 game of Space Travel
+led Ken Thompson to a PDP-7, and to Unix. The game footage in it comes from
+this program.
+
+- YouTube: https://www.youtube.com/@techkernelhq
+- Web: https://techkernel.net
+
 ## Credits
 
 - Space Travel: Ken Thompson, Bell Labs, 1969 (with Dennis Ritchie, who
