@@ -3,7 +3,7 @@
  * systems): the Graphic-II screen, gray lines on black.
  *
  * Keys: arrows turn and thrust, + - zoom, n new game, 0-7 the pushbuttons,
- * space speed, f full screen, q quit.
+ * space speed, f full screen, ? the keys beside the screen, q quit.
  *
  * Copyright (C) 2026 the space-travel authors.
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -27,8 +27,9 @@
 static Display *dpy;
 static Window win;
 static Pixmap buf;
-static GC gc[4], black;
-static int width = 760, height = 760, side, org_x, org_y, lw = 1;
+static GC gc[4], black, text_gc[2];
+static XFontStruct *font;
+static int width = 1186, height = 760, side, org_x, org_y, lw = 1;
 static int fullscreen;
 
 static double now_ms(void)
@@ -53,6 +54,27 @@ static void on_point(void *c, int x, int y, int i)
     XFillRectangle(dpy, buf, gc[i & 3], scr_x(x) - lw, scr_y(y) - lw, 2 * lw, 2 * lw);
 }
 
+/* the panel's font: the largest Unicode "fixed" font that suits the size */
+static void load_font(void)
+{
+    static const int sizes[] = { 20, 18, 15, 14, 13 };
+    int want = side / 52, i;
+    char name[96];
+
+    if (font) XFreeFont(dpy, font);
+    font = 0;
+    for (i = 0; i < 5 && !font; i++) {
+        if (sizes[i] > want && i < 4) continue;
+        snprintf(name, sizeof name, "-misc-fixed-medium-r-normal--%d-*-*-*-*-*-iso10646-1", sizes[i]);
+        font = XLoadQueryFont(dpy, name);
+    }
+    if (!font) font = XLoadQueryFont(dpy, "fixed");
+    if (font) {
+        XSetFont(dpy, text_gc[0], font->fid);
+        XSetFont(dpy, text_gc[1], font->fid);
+    }
+}
+
 static void layout(void)
 {
     int k;
@@ -67,6 +89,43 @@ static void layout(void)
         XSetLineAttributes(dpy, gc[k], lw == 1 ? 0 : lw, LineSolid, CapProjecting, JoinMiter);
     if (buf) XFreePixmap(dpy, buf);
     buf = XCreatePixmap(dpy, win, width, height, DefaultDepth(dpy, DefaultScreen(dpy)));
+    load_font();
+}
+
+/* a line of UTF-8 text, drawn with a 16-bit font */
+static void draw_utf8(GC g, int x, int y, const char *s)
+{
+    const unsigned char *p = (const unsigned char *)s;
+    XChar2b c[64];
+    int n = 0;
+
+    while (*p && n < 64) {
+        unsigned u = *p++;
+        if (u >= 0xE0 && p[0] && p[1]) {
+            u = (u & 0x0F) << 12 | (p[0] & 0x3Fu) << 6 | (p[1] & 0x3Fu);
+            p += 2;
+        } else if (u >= 0xC0 && p[0]) {
+            u = (u & 0x1F) << 6 | (p[0] & 0x3Fu);
+            p++;
+        }
+        c[n].byte1 = (unsigned char)(u >> 8);
+        c[n].byte2 = (unsigned char)u;
+        n++;
+    }
+    XDrawString16(dpy, buf, g, x, y, c, n);
+}
+
+/* the pushbuttons and their keys, in the black margin left of the screen,
+ * when it is wide enough: never on the screen */
+static void panel(void)
+{
+    int cw = font->max_bounds.width, lh = (font->ascent + font->descent) * 3 / 2, k, x, y;
+
+    if (org_x < cw * (FRONT_PANEL_W + 2)) return;
+    x = (org_x - cw * FRONT_PANEL_W) / 2;
+    y = org_y + lh * 2;
+    for (k = 0; front_panel[k]; k++, y += lh)
+        draw_utf8(text_gc[k ? 1 : 0], x, y, front_panel[k]);
 }
 
 static void draw(void)
@@ -76,6 +135,7 @@ static void draw(void)
     out.blink_on = ((long)(now_ms() / 450)) & 1;
     XFillRectangle(dpy, buf, black, 0, 0, width, height);
     g2_run(displist, dsplen, &out);
+    if (front_show_keys && font) panel();
     XCopyArea(dpy, buf, win, black, 0, 0, width, height, 0, 0);
     XFlush(dpy);
 }
@@ -125,7 +185,9 @@ int gfx_main(void)
     screen = DefaultScreen(dpy);
     cmap = DefaultColormap(dpy, screen);
     k = DisplayHeight(dpy, screen) - 100;
-    if (k < width) width = height = k < 300 ? 300 : k;
+    if (k < height) height = k < 300 ? 300 : k;
+    width = height * 156 / 100;          /* the square screen, and margins for the keys */
+    if (width > DisplayWidth(dpy, screen) - 40) width = DisplayWidth(dpy, screen) - 40;
 
     win = XCreateSimpleWindow(dpy, RootWindow(dpy, screen), 0, 0, width, height, 0,
                               BlackPixel(dpy, screen), BlackPixel(dpy, screen));
@@ -143,6 +205,13 @@ int gfx_main(void)
         c.flags = DoRed | DoGreen | DoBlue;
         v.foreground = XAllocColor(dpy, cmap, &c) ? c.pixel : WhitePixel(dpy, screen);
         gc[k] = XCreateGC(dpy, win, GCForeground, &v);
+    }
+    for (k = 0; k < 2; k++) {               /* the panel: its title brighter */
+        XColor c;
+        c.red = c.green = c.blue = (unsigned short)((k ? 115 : 158) * 257);
+        c.flags = DoRed | DoGreen | DoBlue;
+        v.foreground = XAllocColor(dpy, cmap, &c) ? c.pixel : WhitePixel(dpy, screen);
+        text_gc[k] = XCreateGC(dpy, win, GCForeground, &v);
     }
     layout();
     XMapWindow(dpy, win);
@@ -176,10 +245,12 @@ int gfx_main(void)
                 if (ks == XK_q) running = 0;
                 else if (ks == XK_f) toggle_fullscreen();
                 else if (ks == XK_Escape) { if (fullscreen) toggle_fullscreen(); }
-                else if (ks == XK_space) {
-                    front_faster();
+                else if (ks == XK_space || ks == XK_slash || ks == XK_question || ks == XK_h) {
+                    if (ks == XK_space) front_faster();
+                    else front_show_keys = !front_show_keys;
                     snprintf(title, sizeof title, front_speed == 1 ? "Space Travel" : "Space Travel (speed %dx)",
                              front_speed);
+                    if (!front_show_keys) strcat(title, "  -  ? shows the keys");
                     XStoreName(dpy, win, title);
                 } else if (ks == XK_n || ks == XK_Return) st_restart();   /* a new game */
                 else front_key(pb_of_key(ks), 1);

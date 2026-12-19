@@ -1,6 +1,7 @@
 # Space Travel (1969), translated to C. Needs GNU make (gmake on the BSDs).
 #   make          build ./space-travel: a window (macOS: Cocoa; Linux, BSD: X11),
-#                 or the terminal only when there is no X11 (space-travel -t)
+#                 or the terminal only when there is no X11; space-travel -t plays
+#                 in the terminal (Sixel or kitty pictures, or Braille text)
 #   make test     compare with the original program run on a PDP-7 simulator
 #   make web      build web/space-travel.wasm (needs clang and wasm-ld)
 #   make WINDOW=none   terminal only;  make WINDOW=x11   X11 on macOS (XQuartz)
@@ -9,7 +10,8 @@ CC      ?= cc
 CFLAGS  ?= -O2
 CFLAGS  += -std=c99 -Wall -Wextra
 GAME     = src/st.c src/fop.c src/pdp7.c src/tables.c src/g2.c
-HEADERS  = src/st.h src/fop.h src/pdp7.h src/g2.h src/front.h
+HEADERS  = src/st.h src/fop.h src/pdp7.h src/g2.h src/front.h src/pixels.h
+TERM_SRC = src/main.c src/term.c src/pixels.c
 
 UNAME := $(shell uname -s)
 ifndef WINDOW
@@ -31,8 +33,8 @@ else
   GFX_CFLAGS = -DNO_GFX
 endif
 
-space-travel: $(GAME) src/main.c src/term.c $(GFX_SRC) $(HEADERS)
-	$(CC) $(CFLAGS) $(GFX_CFLAGS) -o $@ $(GAME) src/main.c src/term.c $(GFX_SRC) $(GFX_LIBS)
+space-travel: $(GAME) $(TERM_SRC) $(GFX_SRC) $(HEADERS)
+	$(CC) $(CFLAGS) $(GFX_CFLAGS) -o $@ $(GAME) $(TERM_SRC) $(GFX_SRC) $(GFX_LIBS)
 
 # clang with the wasm32 target and wasm-ld, or: make web WASM_CC="zig cc" WASM_TARGET=wasm32-freestanding
 WASM_CC     ?= clang

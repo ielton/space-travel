@@ -21,7 +21,7 @@
 extern const int g2_gray[4];
 
 /* Pushbutton keys of the window versions. Buttons 0, 1, 6 and 7 act once
- * per press (quit, new game, zoom); the others act while held. */
+ * per press (quit, clear crash, zoom); the others act while held. */
 void front_key(int pb, int down);
 word front_buttons(void);
 void front_release_all(void);
@@ -30,10 +30,24 @@ void front_release_all(void);
 extern int front_speed;
 void front_faster(void);
 
+/* The pushbuttons and their keys, shown in the black margin beside the
+ * screen (never on it; the game itself had no help), and whether they are
+ * shown: ? or h toggles. The lines end with a null pointer. */
+extern const char *const front_panel[];
+#define FRONT_PANEL_W 23          /* the widest line, in characters */
+extern int front_show_keys;
+
 /* called before the program stops on a floating-point fault */
 extern void (*st_cleanup)(void);
 
-int term_main(void);
+/* how to draw in the terminal */
+enum {
+    TERM_AUTO,          /* pictures if the terminal shows them, else text */
+    TERM_TEXT,          /* Braille characters */
+    TERM_SIXEL,
+    TERM_KITTY
+};
+int term_main(int mode);
 int gfx_main(void);     /* returns -1 when there is no graphic display */
 
 #endif

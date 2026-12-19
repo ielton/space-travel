@@ -3,7 +3,7 @@
  * the web version draws it (gray lines on black).
  *
  * Keys: arrows turn and thrust, + - zoom, n new game, 0-7 the pushbuttons,
- * space speed, f full screen, q quit.
+ * space speed, f full screen, ? the keys beside the screen, q quit.
  *
  * Copyright (C) 2026 the space-travel authors.
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -93,6 +93,31 @@ static void on_point(void *c, int x, int y, int i) { (void)c; add(x, y, -1, -1, 
                                              2 * lw, 2 * lw));
         }
     }
+    if (front_show_keys) [self drawPanelLeftOf:ox screenTop:oy + side side:side];
+}
+
+/* the pushbuttons and their keys, in the black margin left of the screen,
+ * when it is wide enough: never on the screen */
+- (void)drawPanelLeftOf:(double)ox screenTop:(double)top side:(double)side
+{
+    double fs = side / 64, cw, lh, x, y, margin = ox - self.bounds.origin.x;
+    NSFont *font;
+    NSDictionary *title, *body;
+    int k;
+
+    if (fs < 10) fs = 10;
+    if (fs > 18) fs = 18;
+    font = [NSFont monospacedSystemFontOfSize:fs weight:NSFontWeightRegular];
+    title = @{ NSFontAttributeName: font, NSForegroundColorAttributeName: [NSColor colorWithWhite:0.62 alpha:1] };
+    body = @{ NSFontAttributeName: font, NSForegroundColorAttributeName: [NSColor colorWithWhite:0.45 alpha:1] };
+    cw = [@"M" sizeWithAttributes:body].width;
+    lh = fs * 1.5;
+    if (margin < cw * (FRONT_PANEL_W + 2)) return;
+    x = self.bounds.origin.x + (margin - cw * FRONT_PANEL_W) / 2;
+    y = top - lh * 2;
+    for (k = 0; front_panel[k]; k++, y -= lh)
+        [[NSString stringWithUTF8String:front_panel[k]] drawAtPoint:NSMakePoint(x, y)
+                                                     withAttributes:k ? body : title];
 }
 
 static int pb_of_key(NSEvent *e)
@@ -132,6 +157,11 @@ static int pb_of_key(NSEvent *e)
         return;
     }
     if (ch == ' ' && !e.isARepeat) { front_faster(); [self updateTitle]; return; }
+    if ((ch == '?' || ch == '/' || ch == 'h') && !e.isARepeat) {   /* the keys beside the screen */
+        front_show_keys = !front_show_keys;
+        [self updateTitle];
+        return;
+    }
     if ((ch == 'n' || ch == '\r') && !e.isARepeat) { st_restart(); return; }   /* a new game */
     pb = pb_of_key(e);
     if (pb >= 0 && !e.isARepeat) front_key(pb, 1);
@@ -145,8 +175,9 @@ static int pb_of_key(NSEvent *e)
 
 - (void)updateTitle
 {
-    self.window.title = front_speed == 1 ? @"Space Travel"
-                      : [NSString stringWithFormat:@"Space Travel (speed %dx)", front_speed];
+    NSString *t = front_speed == 1 ? @"Space Travel"
+                : [NSString stringWithFormat:@"Space Travel (speed %dx)", front_speed];
+    self.window.title = front_show_keys ? t : [t stringByAppendingString:@"   \u2014   ? shows the keys"];
 }
 
 - (void)tick:(NSTimer *)t
@@ -186,7 +217,7 @@ int gfx_main(void)
         STView *view;
         NSMenu *bar = [NSMenu new], *menu = [NSMenu new];
         NSMenuItem *item = [NSMenuItem new];
-        double side;
+        double side, width;
 
         if (![NSScreen mainScreen]) return -1;
         [app setActivationPolicy:NSApplicationActivationPolicyRegular];
@@ -201,8 +232,10 @@ int gfx_main(void)
         side = screen.size.height - 60;
         if (side > 900) side = 900;
         if (side < 300) side = 300;
-        frame = NSMakeRect(screen.origin.x + (screen.size.width - side) / 2,
-                           screen.origin.y + (screen.size.height - side) / 2, side, side);
+        width = side * 1.56;            /* the square screen, and margins for the keys */
+        if (width > screen.size.width) width = screen.size.width;
+        frame = NSMakeRect(screen.origin.x + (screen.size.width - width) / 2,
+                           screen.origin.y + (screen.size.height - side) / 2, width, side);
         win = [[NSWindow alloc] initWithContentRect:frame
                                           styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable |
                                                     NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable

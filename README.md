@@ -7,9 +7,11 @@ Graphic-II vector display. That machine is where he went on to write Unix.
 
 This is his original program, translated to C instruction by instruction, so
 that it runs on any computer today (Linux, macOS, BSD, any Unix, on x86,
-ARM or anything else with a C compiler) or in a web browser. It opens its
-own window that shows the Graphic-II screen as it looked: thin gray lines on
-black. Over ssh, or with no graphic display, it can draw in the terminal.
+ARM or anything else with a C compiler) or in a web browser.
+
+It opens its own window that shows the Graphic-II screen as it looked: thin
+gray lines on black. Over ssh, or with no graphic display, it plays in the
+terminal.
 
 **Play it in your browser:** https://techkernel.net/space-travel/
 
@@ -30,10 +32,12 @@ builds the terminal version only.
 | up / down, `w` `s`  | 3 / 2      | thrust (up / down the screen) |
 | left / right, `a` `d` | 5 / 4    | turn                          |
 | `+` / `-`           | 7 / 6      | zoom in / out                 |
-| `n` or Enter        |            | new game (the program loaded again) |
+| `1`                 | 1          | clear a crash landing         |
+| `n`                 |            | new game (the program loaded again) |
 | `0` to `7`          | 0 to 7     | the pushbuttons themselves    |
 | space               |            | speed 1x, 2x, 4x, 8x (terminal: `f`) |
-| `f`                 |            | full screen (window and browser) |
+| `f`                 |            | full screen (window)          |
+| `?` or `h`          |            | show or hide the keys beside the screen |
 | `q`                 | 0          | quit                          |
 
 Pushbutton 1 only clears a crash landing, as in 1969; to play again from the
@@ -43,13 +47,22 @@ You start landed on Earth, which is above you: hold down to take off. The
 name at the bottom is the body whose gravity pulls you hardest, the number
 is the zoom, `L` means landed and `CL` a crash landing.
 
-With `-t` the screen is drawn with Braille characters (2 x 4 dots each),
-so it needs a terminal and font with Unicode Braille, which almost all have.
-It is coarse next to the window: a bigger terminal, or a smaller font, gives
-a sharper picture.
+The game itself shows nothing but that screen. The keys are listed as the
+PDP-7's pushbuttons in the black margin beside the screen, when there is
+room for them; `?` hides them.
 
-In the browser a double click also switches full screen, and the buttons
-under the screen work on phones.
+### In the terminal
+
+With `-t` the game asks the terminal what it can show, and picks:
+
+- **Sixel** pictures: iTerm2, WezTerm, foot, Konsole, mlterm, Windows
+  Terminal, and xterm started as `xterm -ti vt340`.
+- **kitty** pictures: kitty, Ghostty, WezTerm.
+- **Text** everywhere else (macOS Terminal, the Linux console, most ssh
+  sessions): the screen drawn with Braille characters of 2 x 4 dots each.
+  It is coarse: a bigger window, or a smaller font, gives a sharper picture.
+
+To choose yourself: `-t --text`, `-t --sixel` or `-t --kitty`.
 
 The game runs at the PDP-7's own speed, about five pictures a second, worked
 out from the machine cycles it executes (1.75 microseconds each).
@@ -107,7 +120,8 @@ draws it on a canvas. Build it with a clang that has the wasm32 target and
     src/main.c       starts the window, or the terminal with -t
     src/mac.m        the window on macOS (Cocoa)
     src/x11.c        the window on Linux and the BSDs (X11)
-    src/term.c       the terminal version
+    src/term.c       the terminal: keys, pictures or Braille text
+    src/pixels.c     the screen as a picture, sent as Sixel or kitty graphics
     src/web.c        the WebAssembly interface
     web/             the browser version
     verify/          the PDP-7 simulator and the comparison tests
