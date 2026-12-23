@@ -134,6 +134,8 @@ series on the history of Unix. Part 1 tells how a $75 game of Space Travel
 led Ken Thompson to a PDP-7, and to Unix. The game footage in it comes from
 this program.
 
+- Watch Part 1: https://www.youtube.com/watch?v=wXlSZYzXk7I
+- The episode, with an X-Ray of who's who: https://techkernel.net/episodes/unix-saga-part-1/
 - YouTube: https://www.youtube.com/@techkernelhq
 - Web: https://techkernel.net
 
